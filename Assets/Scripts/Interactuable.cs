@@ -15,27 +15,44 @@ public class Interactuable : MonoBehaviour
     [Header("Efecto local (se conecta desde el inspector)")]
     public UnityEvent alInteractuar;
 
+    // Guarda cuál es el ÚNICO interactuable activo en este momento
+    static Interactuable interactuableActivo = null;
+
     bool jugadoraCerca = false;
     float ultimoUso = -999f;
 
-    void OnEnable()  { if (interactAction != null) interactAction.action.Enable(); }
-    void OnDisable() { if (interactAction != null) interactAction.action.Disable(); }
+    void OnEnable()
+    {
+        if (interactAction != null) interactAction.action.Enable();
+    }
+
+    void OnDisable()
+    {
+        jugadoraCerca = false;
+        if (interactuableActivo == this) interactuableActivo = null;
+    }
 
     void OnTriggerEnter(Collider other)
     {
         if (!other.CompareTag("Player")) return;
         jugadoraCerca = true;
-        Debug.Log("E — " + nombreAccion);   // más adelante P3 lo mostrará en pantalla
+        interactuableActivo = this;
+        Debug.Log("E — " + nombreAccion);
     }
 
     void OnTriggerExit(Collider other)
     {
-        if (other.CompareTag("Player")) jugadoraCerca = false;
+        if (!other.CompareTag("Player")) return;
+        jugadoraCerca = false;
+        if (interactuableActivo == this) interactuableActivo = null;
     }
 
     void Update()
     {
-        if (!jugadoraCerca || interactAction == null) return;
+        // Solo se ejecuta si ESTE es el interactuable activo y la jugadora sigue cerca
+        if (interactuableActivo != this || !jugadoraCerca || interactAction == null) return;
+
+        if (!interactAction.action.enabled) interactAction.action.Enable();
         if (!interactAction.action.WasPressedThisFrame()) return;
 
         if (Time.time - ultimoUso < tiempoEspera)
@@ -45,7 +62,8 @@ public class Interactuable : MonoBehaviour
         }
 
         ultimoUso = Time.time;
-        alInteractuar.Invoke();                              // efecto local
-        WorldStateManager.Instance.AddModifier(valor);       // efecto global
+        alInteractuar.Invoke();
+        WorldStateManager.Instance.AddModifier(valor);
+        Debug.Log($"[INTERACCIÓN] {gameObject.name} ({nombreAccion}) -> Valor: {valor:+0.00;-0.00}");
     }
 }
