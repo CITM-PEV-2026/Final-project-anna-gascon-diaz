@@ -15,27 +15,58 @@ public class Interactuable : MonoBehaviour
     [Header("Efecto local (se conecta desde el inspector)")]
     public UnityEvent alInteractuar;
 
+    // Guarda cuál es el ÚNICO interactuable activo en este momento
+    static Interactuable interactuableActivo = null;
+
     bool jugadoraCerca = false;
     float ultimoUso = -999f;
 
-    void OnEnable()  { if (interactAction != null) interactAction.action.Enable(); }
-    void OnDisable() { if (interactAction != null) interactAction.action.Disable(); }
+    void OnEnable()
+    {
+        if (interactAction != null) interactAction.action.Enable();
+    }
+
+    void OnDisable()
+    {
+        // No desactivamos la acción de la tecla E porque la comparten todos los interactuables:
+        // si la desactiváramos aquí, la E dejaría de funcionar en todos los demás
+        jugadoraCerca = false;
+        if (interactuableActivo == this) interactuableActivo = null;
+    }
 
     void OnTriggerEnter(Collider other)
     {
         if (!other.CompareTag("Player")) return;
         jugadoraCerca = true;
-        Debug.Log("E — " + nombreAccion);   // más adelante P3 lo mostrará en pantalla
+        interactuableActivo = this;
+        Debug.Log("E — " + nombreAccion);
+    }
+
+    void OnTriggerStay(Collider other)
+    {
+        // Si la jugadora sigue dentro de esta zona y no hay ningún interactuable activo
+        // (por ejemplo, porque acaba de salir de otra zona que se solapaba), este pasa a ser el activo
+        if (other.CompareTag("Player") && interactuableActivo == null)
+        {
+            jugadoraCerca = true;
+            interactuableActivo = this;
+        }
     }
 
     void OnTriggerExit(Collider other)
     {
-        if (other.CompareTag("Player")) jugadoraCerca = false;
+        if (!other.CompareTag("Player")) return;
+        jugadoraCerca = false;
+        if (interactuableActivo == this) interactuableActivo = null;
     }
 
     void Update()
     {
-        if (!jugadoraCerca || interactAction == null) return;
+        // Solo se ejecuta si ESTE es el interactuable activo y la jugadora sigue cerca
+        if (interactuableActivo != this || !jugadoraCerca || interactAction == null) return;
+
+        // Por seguridad, si algo ha desactivado la acción de la tecla E, la volvemos a activar
+        if (!interactAction.action.enabled) interactAction.action.Enable();
         if (!interactAction.action.WasPressedThisFrame()) return;
 
         if (Time.time - ultimoUso < tiempoEspera)
@@ -47,5 +78,6 @@ public class Interactuable : MonoBehaviour
         ultimoUso = Time.time;
         alInteractuar.Invoke();                              // efecto local
         WorldStateManager.Instance.AddModifier(valor);       // efecto global
+        Debug.Log($"[INTERACCIÓN] {gameObject.name} ({nombreAccion}) -> Valor: {valor:+0.00;-0.00}");
     }
 }
