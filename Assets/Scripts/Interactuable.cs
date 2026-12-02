@@ -17,6 +17,8 @@ public class Interactuable : MonoBehaviour
 
     // Guarda cuál es el ÚNICO interactuable activo en este momento
     static Interactuable interactuableActivo = null;
+    // Permite que el aviso contextual consulte qué objeto está activo.
+    public static Interactuable Activo => interactuableActivo;
 
     bool jugadoraCerca = false;
     float ultimoUso = -999f;
