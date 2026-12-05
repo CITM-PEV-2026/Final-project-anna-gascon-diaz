@@ -930,6 +930,8 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::MovimientoJugadora
   moveAction: {fileID: -4048588494762134591, guid: 3081487a6279d494a86864be29d00ea2, type: 3}
+  runAction: {fileID: -6774028402100308919, guid: 3081487a6279d494a86864be29d00ea2, type: 3}
+  jumpAction: {fileID: 6617273693785696132, guid: 3081487a6279d494a86864be29d00ea2, type: 3}
   velocidad: 4
   velocidadGiro: 120
   velocidadCarrera: 7
