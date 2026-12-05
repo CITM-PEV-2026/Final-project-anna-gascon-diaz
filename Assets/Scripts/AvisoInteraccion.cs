@@ -7,19 +7,19 @@ public class AvisoInteraccion : MonoBehaviour
 
     void Start()
     {
-        // Al empezar la partida no mostramos ningún aviso.
+        // Al empezar la partida no mostramos ningÃºn aviso.
         textoAviso.text = "";
     }
 
     void Update()
     {
-        // Obtenemos el objeto interactuable que está activo.
+        // Obtenemos el objeto interactuable que estÃ¡ activo.
         Interactuable objeto = Interactuable.Activo;
 
-        // Si hay un objeto cerca, mostramos su nombre de acción.
+        // Si hay un objeto cerca, mostramos su nombre de acciÃ³n.
         if (objeto != null)
         {
-            textoAviso.text = "E — " + objeto.nombreAccion;
+            textoAviso.text = "E â€” " + objeto.nombreAccion;
         }
         else
         {

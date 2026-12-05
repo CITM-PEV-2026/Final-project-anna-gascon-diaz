@@ -10,7 +10,7 @@ public class MedidorEstado : MonoBehaviour
 
     void Start()
     {
-        // Establecemos los límites del medidor entre -1 y 1.
+        // Establecemos los lÃ­mites del medidor entre -1 y 1.
         medidor.minValue = -1f;
         medidor.maxValue = 1f;
 
@@ -30,7 +30,7 @@ public class MedidorEstado : MonoBehaviour
 
     void ActualizarMedidor(float estado)
     {
-        // Desplazamos el indicador según el estado recibido.
+        // Desplazamos el indicador segÃºn el estado recibido.
         medidor.value = estado;
 
         // Mostramos el valor actual con dos decimales.
