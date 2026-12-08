@@ -169,6 +169,34 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 289633502}
     m_Modifications:
+    - target: {fileID: 2550861254688725607, guid: 5c8c9e76d099445ffaeccd211e9a4275, type: 3}
+      propertyPath: alInteractuar.m_PersistentCalls.m_Calls.Array.size
+      value: 2
+      objectReference: {fileID: 0}
+    - target: {fileID: 2550861254688725607, guid: 5c8c9e76d099445ffaeccd211e9a4275, type: 3}
+      propertyPath: alInteractuar.m_PersistentCalls.m_Calls.Array.data[1].m_Mode
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 2550861254688725607, guid: 5c8c9e76d099445ffaeccd211e9a4275, type: 3}
+      propertyPath: alInteractuar.m_PersistentCalls.m_Calls.Array.data[1].m_Target
+      value: 
+      objectReference: {fileID: 1694398614}
+    - target: {fileID: 2550861254688725607, guid: 5c8c9e76d099445ffaeccd211e9a4275, type: 3}
+      propertyPath: alInteractuar.m_PersistentCalls.m_Calls.Array.data[1].m_CallState
+      value: 2
+      objectReference: {fileID: 0}
+    - target: {fileID: 2550861254688725607, guid: 5c8c9e76d099445ffaeccd211e9a4275, type: 3}
+      propertyPath: alInteractuar.m_PersistentCalls.m_Calls.Array.data[1].m_MethodName
+      value: ActivarInteraccion
+      objectReference: {fileID: 0}
+    - target: {fileID: 2550861254688725607, guid: 5c8c9e76d099445ffaeccd211e9a4275, type: 3}
+      propertyPath: alInteractuar.m_PersistentCalls.m_Calls.Array.data[1].m_TargetAssemblyTypeName
+      value: MovimientoPez, Assembly-CSharp
+      objectReference: {fileID: 0}
+    - target: {fileID: 2550861254688725607, guid: 5c8c9e76d099445ffaeccd211e9a4275, type: 3}
+      propertyPath: alInteractuar.m_PersistentCalls.m_Calls.Array.data[1].m_Arguments.m_ObjectArgumentAssemblyTypeName
+      value: UnityEngine.Object, UnityEngine
+      objectReference: {fileID: 0}
     - target: {fileID: 6893617086187134441, guid: 5c8c9e76d099445ffaeccd211e9a4275, type: 3}
       propertyPath: m_LocalPosition.x
       value: -21.82
@@ -420,6 +448,34 @@ PrefabInstance:
       propertyPath: 'm_Materials.Array.data[0]'
       value: 
       objectReference: {fileID: 2100000, guid: a63fb4b550c024540916103018e0924b, type: 2}
+    - target: {fileID: 7270494747487607108, guid: 586f14dadc2554f4e91173618b3fe3f0, type: 3}
+      propertyPath: alInteractuar.m_PersistentCalls.m_Calls.Array.size
+      value: 2
+      objectReference: {fileID: 0}
+    - target: {fileID: 7270494747487607108, guid: 586f14dadc2554f4e91173618b3fe3f0, type: 3}
+      propertyPath: alInteractuar.m_PersistentCalls.m_Calls.Array.data[1].m_Mode
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 7270494747487607108, guid: 586f14dadc2554f4e91173618b3fe3f0, type: 3}
+      propertyPath: alInteractuar.m_PersistentCalls.m_Calls.Array.data[1].m_Target
+      value: 
+      objectReference: {fileID: 1694398614}
+    - target: {fileID: 7270494747487607108, guid: 586f14dadc2554f4e91173618b3fe3f0, type: 3}
+      propertyPath: alInteractuar.m_PersistentCalls.m_Calls.Array.data[1].m_CallState
+      value: 2
+      objectReference: {fileID: 0}
+    - target: {fileID: 7270494747487607108, guid: 586f14dadc2554f4e91173618b3fe3f0, type: 3}
+      propertyPath: alInteractuar.m_PersistentCalls.m_Calls.Array.data[1].m_MethodName
+      value: ActivarInteraccion
+      objectReference: {fileID: 0}
+    - target: {fileID: 7270494747487607108, guid: 586f14dadc2554f4e91173618b3fe3f0, type: 3}
+      propertyPath: alInteractuar.m_PersistentCalls.m_Calls.Array.data[1].m_TargetAssemblyTypeName
+      value: MovimientoPez, Assembly-CSharp
+      objectReference: {fileID: 0}
+    - target: {fileID: 7270494747487607108, guid: 586f14dadc2554f4e91173618b3fe3f0, type: 3}
+      propertyPath: alInteractuar.m_PersistentCalls.m_Calls.Array.data[1].m_Arguments.m_ObjectArgumentAssemblyTypeName
+      value: UnityEngine.Object, UnityEngine
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -504,6 +560,34 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 289633502}
     m_Modifications:
+    - target: {fileID: 2161552930053492958, guid: 8b6b1dd00e918408abe3f9623f79ae70, type: 3}
+      propertyPath: alInteractuar.m_PersistentCalls.m_Calls.Array.size
+      value: 2
+      objectReference: {fileID: 0}
+    - target: {fileID: 2161552930053492958, guid: 8b6b1dd00e918408abe3f9623f79ae70, type: 3}
+      propertyPath: alInteractuar.m_PersistentCalls.m_Calls.Array.data[1].m_Mode
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 2161552930053492958, guid: 8b6b1dd00e918408abe3f9623f79ae70, type: 3}
+      propertyPath: alInteractuar.m_PersistentCalls.m_Calls.Array.data[1].m_Target
+      value: 
+      objectReference: {fileID: 1694398614}
+    - target: {fileID: 2161552930053492958, guid: 8b6b1dd00e918408abe3f9623f79ae70, type: 3}
+      propertyPath: alInteractuar.m_PersistentCalls.m_Calls.Array.data[1].m_CallState
+      value: 2
+      objectReference: {fileID: 0}
+    - target: {fileID: 2161552930053492958, guid: 8b6b1dd00e918408abe3f9623f79ae70, type: 3}
+      propertyPath: alInteractuar.m_PersistentCalls.m_Calls.Array.data[1].m_MethodName
+      value: ActivarInteraccion
+      objectReference: {fileID: 0}
+    - target: {fileID: 2161552930053492958, guid: 8b6b1dd00e918408abe3f9623f79ae70, type: 3}
+      propertyPath: alInteractuar.m_PersistentCalls.m_Calls.Array.data[1].m_TargetAssemblyTypeName
+      value: MovimientoPez, Assembly-CSharp
+      objectReference: {fileID: 0}
+    - target: {fileID: 2161552930053492958, guid: 8b6b1dd00e918408abe3f9623f79ae70, type: 3}
+      propertyPath: alInteractuar.m_PersistentCalls.m_Calls.Array.data[1].m_Arguments.m_ObjectArgumentAssemblyTypeName
+      value: UnityEngine.Object, UnityEngine
+      objectReference: {fileID: 0}
     - target: {fileID: 3237175246719972970, guid: 8b6b1dd00e918408abe3f9623f79ae70, type: 3}
       propertyPath: m_Name
       value: Valvula_Oxigeno
@@ -884,6 +968,34 @@ PrefabInstance:
     - target: {fileID: 6340814908544494899, guid: 2af3018ed06ae4e00adf02bebc1180d6, type: 3}
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6777628559440868740, guid: 2af3018ed06ae4e00adf02bebc1180d6, type: 3}
+      propertyPath: alInteractuar.m_PersistentCalls.m_Calls.Array.size
+      value: 2
+      objectReference: {fileID: 0}
+    - target: {fileID: 6777628559440868740, guid: 2af3018ed06ae4e00adf02bebc1180d6, type: 3}
+      propertyPath: alInteractuar.m_PersistentCalls.m_Calls.Array.data[1].m_Mode
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 6777628559440868740, guid: 2af3018ed06ae4e00adf02bebc1180d6, type: 3}
+      propertyPath: alInteractuar.m_PersistentCalls.m_Calls.Array.data[1].m_Target
+      value: 
+      objectReference: {fileID: 1694398614}
+    - target: {fileID: 6777628559440868740, guid: 2af3018ed06ae4e00adf02bebc1180d6, type: 3}
+      propertyPath: alInteractuar.m_PersistentCalls.m_Calls.Array.data[1].m_CallState
+      value: 2
+      objectReference: {fileID: 0}
+    - target: {fileID: 6777628559440868740, guid: 2af3018ed06ae4e00adf02bebc1180d6, type: 3}
+      propertyPath: alInteractuar.m_PersistentCalls.m_Calls.Array.data[1].m_MethodName
+      value: ActivarInteraccion
+      objectReference: {fileID: 0}
+    - target: {fileID: 6777628559440868740, guid: 2af3018ed06ae4e00adf02bebc1180d6, type: 3}
+      propertyPath: alInteractuar.m_PersistentCalls.m_Calls.Array.data[1].m_TargetAssemblyTypeName
+      value: MovimientoPez, Assembly-CSharp
+      objectReference: {fileID: 0}
+    - target: {fileID: 6777628559440868740, guid: 2af3018ed06ae4e00adf02bebc1180d6, type: 3}
+      propertyPath: alInteractuar.m_PersistentCalls.m_Calls.Array.data[1].m_Arguments.m_ObjectArgumentAssemblyTypeName
+      value: UnityEngine.Object, UnityEngine
       objectReference: {fileID: 0}
     - target: {fileID: 7227942320377028377, guid: 2af3018ed06ae4e00adf02bebc1180d6, type: 3}
       propertyPath: m_Name
@@ -1364,7 +1476,7 @@ GameObject:
   - component: {fileID: 330585545}
   - component: {fileID: 330585544}
   - component: {fileID: 330585547}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: Main Camera
   m_TagString: MainCamera
   m_Icon: {fileID: 0}
@@ -1717,6 +1829,34 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 289633502}
     m_Modifications:
+    - target: {fileID: 2703038608088307586, guid: 13acc72cad8a74a98bce457d623d52ea, type: 3}
+      propertyPath: alInteractuar.m_PersistentCalls.m_Calls.Array.size
+      value: 2
+      objectReference: {fileID: 0}
+    - target: {fileID: 2703038608088307586, guid: 13acc72cad8a74a98bce457d623d52ea, type: 3}
+      propertyPath: alInteractuar.m_PersistentCalls.m_Calls.Array.data[1].m_Mode
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 2703038608088307586, guid: 13acc72cad8a74a98bce457d623d52ea, type: 3}
+      propertyPath: alInteractuar.m_PersistentCalls.m_Calls.Array.data[1].m_Target
+      value: 
+      objectReference: {fileID: 1694398614}
+    - target: {fileID: 2703038608088307586, guid: 13acc72cad8a74a98bce457d623d52ea, type: 3}
+      propertyPath: alInteractuar.m_PersistentCalls.m_Calls.Array.data[1].m_CallState
+      value: 2
+      objectReference: {fileID: 0}
+    - target: {fileID: 2703038608088307586, guid: 13acc72cad8a74a98bce457d623d52ea, type: 3}
+      propertyPath: alInteractuar.m_PersistentCalls.m_Calls.Array.data[1].m_MethodName
+      value: ActivarInteraccion
+      objectReference: {fileID: 0}
+    - target: {fileID: 2703038608088307586, guid: 13acc72cad8a74a98bce457d623d52ea, type: 3}
+      propertyPath: alInteractuar.m_PersistentCalls.m_Calls.Array.data[1].m_TargetAssemblyTypeName
+      value: MovimientoPez, Assembly-CSharp
+      objectReference: {fileID: 0}
+    - target: {fileID: 2703038608088307586, guid: 13acc72cad8a74a98bce457d623d52ea, type: 3}
+      propertyPath: alInteractuar.m_PersistentCalls.m_Calls.Array.data[1].m_Arguments.m_ObjectArgumentAssemblyTypeName
+      value: UnityEngine.Object, UnityEngine
+      objectReference: {fileID: 0}
     - target: {fileID: 3212599475181338184, guid: 13acc72cad8a74a98bce457d623d52ea, type: 3}
       propertyPath: m_LocalPosition.x
       value: 29.425432
@@ -2545,7 +2685,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 902989078}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: CameraPivot
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -2627,6 +2767,34 @@ PrefabInstance:
     - target: {fileID: 1396088778609623873, guid: a11d10eb2ccd146a28ed55bed945aabf, type: 3}
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 3937994173068147402, guid: a11d10eb2ccd146a28ed55bed945aabf, type: 3}
+      propertyPath: alInteractuar.m_PersistentCalls.m_Calls.Array.size
+      value: 2
+      objectReference: {fileID: 0}
+    - target: {fileID: 3937994173068147402, guid: a11d10eb2ccd146a28ed55bed945aabf, type: 3}
+      propertyPath: alInteractuar.m_PersistentCalls.m_Calls.Array.data[1].m_Mode
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 3937994173068147402, guid: a11d10eb2ccd146a28ed55bed945aabf, type: 3}
+      propertyPath: alInteractuar.m_PersistentCalls.m_Calls.Array.data[1].m_Target
+      value: 
+      objectReference: {fileID: 1694398614}
+    - target: {fileID: 3937994173068147402, guid: a11d10eb2ccd146a28ed55bed945aabf, type: 3}
+      propertyPath: alInteractuar.m_PersistentCalls.m_Calls.Array.data[1].m_CallState
+      value: 2
+      objectReference: {fileID: 0}
+    - target: {fileID: 3937994173068147402, guid: a11d10eb2ccd146a28ed55bed945aabf, type: 3}
+      propertyPath: alInteractuar.m_PersistentCalls.m_Calls.Array.data[1].m_MethodName
+      value: ActivarInteraccion
+      objectReference: {fileID: 0}
+    - target: {fileID: 3937994173068147402, guid: a11d10eb2ccd146a28ed55bed945aabf, type: 3}
+      propertyPath: alInteractuar.m_PersistentCalls.m_Calls.Array.data[1].m_TargetAssemblyTypeName
+      value: MovimientoPez, Assembly-CSharp
+      objectReference: {fileID: 0}
+    - target: {fileID: 3937994173068147402, guid: a11d10eb2ccd146a28ed55bed945aabf, type: 3}
+      propertyPath: alInteractuar.m_PersistentCalls.m_Calls.Array.data[1].m_Arguments.m_ObjectArgumentAssemblyTypeName
+      value: UnityEngine.Object, UnityEngine
       objectReference: {fileID: 0}
     - target: {fileID: 7311498940512960991, guid: a11d10eb2ccd146a28ed55bed945aabf, type: 3}
       propertyPath: m_Name
@@ -2936,6 +3104,34 @@ PrefabInstance:
     - target: {fileID: 726246107282035672, guid: 279c3b1743d844d1f9b38e630e8abbf9, type: 3}
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6882451552651725887, guid: 279c3b1743d844d1f9b38e630e8abbf9, type: 3}
+      propertyPath: alInteractuar.m_PersistentCalls.m_Calls.Array.size
+      value: 2
+      objectReference: {fileID: 0}
+    - target: {fileID: 6882451552651725887, guid: 279c3b1743d844d1f9b38e630e8abbf9, type: 3}
+      propertyPath: alInteractuar.m_PersistentCalls.m_Calls.Array.data[1].m_Mode
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 6882451552651725887, guid: 279c3b1743d844d1f9b38e630e8abbf9, type: 3}
+      propertyPath: alInteractuar.m_PersistentCalls.m_Calls.Array.data[1].m_Target
+      value: 
+      objectReference: {fileID: 1694398614}
+    - target: {fileID: 6882451552651725887, guid: 279c3b1743d844d1f9b38e630e8abbf9, type: 3}
+      propertyPath: alInteractuar.m_PersistentCalls.m_Calls.Array.data[1].m_CallState
+      value: 2
+      objectReference: {fileID: 0}
+    - target: {fileID: 6882451552651725887, guid: 279c3b1743d844d1f9b38e630e8abbf9, type: 3}
+      propertyPath: alInteractuar.m_PersistentCalls.m_Calls.Array.data[1].m_MethodName
+      value: ActivarInteraccion
+      objectReference: {fileID: 0}
+    - target: {fileID: 6882451552651725887, guid: 279c3b1743d844d1f9b38e630e8abbf9, type: 3}
+      propertyPath: alInteractuar.m_PersistentCalls.m_Calls.Array.data[1].m_TargetAssemblyTypeName
+      value: MovimientoPez, Assembly-CSharp
+      objectReference: {fileID: 0}
+    - target: {fileID: 6882451552651725887, guid: 279c3b1743d844d1f9b38e630e8abbf9, type: 3}
+      propertyPath: alInteractuar.m_PersistentCalls.m_Calls.Array.data[1].m_Arguments.m_ObjectArgumentAssemblyTypeName
+      value: UnityEngine.Object, UnityEngine
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -3269,6 +3465,34 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 289633502}
     m_Modifications:
+    - target: {fileID: 429219511517170309, guid: 73d357794f4824b31a6c5ade9bf114b5, type: 3}
+      propertyPath: alInteractuar.m_PersistentCalls.m_Calls.Array.size
+      value: 2
+      objectReference: {fileID: 0}
+    - target: {fileID: 429219511517170309, guid: 73d357794f4824b31a6c5ade9bf114b5, type: 3}
+      propertyPath: alInteractuar.m_PersistentCalls.m_Calls.Array.data[1].m_Mode
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 429219511517170309, guid: 73d357794f4824b31a6c5ade9bf114b5, type: 3}
+      propertyPath: alInteractuar.m_PersistentCalls.m_Calls.Array.data[1].m_Target
+      value: 
+      objectReference: {fileID: 1694398614}
+    - target: {fileID: 429219511517170309, guid: 73d357794f4824b31a6c5ade9bf114b5, type: 3}
+      propertyPath: alInteractuar.m_PersistentCalls.m_Calls.Array.data[1].m_CallState
+      value: 2
+      objectReference: {fileID: 0}
+    - target: {fileID: 429219511517170309, guid: 73d357794f4824b31a6c5ade9bf114b5, type: 3}
+      propertyPath: alInteractuar.m_PersistentCalls.m_Calls.Array.data[1].m_MethodName
+      value: ActivarInteraccion
+      objectReference: {fileID: 0}
+    - target: {fileID: 429219511517170309, guid: 73d357794f4824b31a6c5ade9bf114b5, type: 3}
+      propertyPath: alInteractuar.m_PersistentCalls.m_Calls.Array.data[1].m_TargetAssemblyTypeName
+      value: MovimientoPez, Assembly-CSharp
+      objectReference: {fileID: 0}
+    - target: {fileID: 429219511517170309, guid: 73d357794f4824b31a6c5ade9bf114b5, type: 3}
+      propertyPath: alInteractuar.m_PersistentCalls.m_Calls.Array.data[1].m_Arguments.m_ObjectArgumentAssemblyTypeName
+      value: UnityEngine.Object, UnityEngine
+      objectReference: {fileID: 0}
     - target: {fileID: 5999426161189978435, guid: 73d357794f4824b31a6c5ade9bf114b5, type: 3}
       propertyPath: m_Name
       value: Regulador_Generadores
@@ -3384,10 +3608,21 @@ MonoBehaviour:
   runAction: {fileID: -6774028402100308919, guid: 3081487a6279d494a86864be29d00ea2, type: 3}
   jumpAction: {fileID: 6617273693785696132, guid: 3081487a6279d494a86864be29d00ea2, type: 3}
   velocidad: 4
-  velocidadGiro: 120
   velocidadCarrera: 7
   fuerzaSalto: 5
   gravedad: -9.8
+  cameraPivot: {fileID: 902989078}
+  sensibilidadRaton: 0.15
+  anguloMinimo: -60
+  anguloMaximo: 60
+  alturaCamara: 1.5
+  distanciaCamara: 3
+  distanciaMinima: 0.3
+  radioCamara: 0.2
+  velocidadCamara: 10
+  capasCamara:
+    serializedVersion: 2
+    m_Bits: 55
   animator: {fileID: 5866666020357195011}
 --- !u!1001 &1695823934
 PrefabInstance:
@@ -3620,6 +3855,34 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 289633502}
     m_Modifications:
+    - target: {fileID: 2703038608088307586, guid: 13acc72cad8a74a98bce457d623d52ea, type: 3}
+      propertyPath: alInteractuar.m_PersistentCalls.m_Calls.Array.size
+      value: 2
+      objectReference: {fileID: 0}
+    - target: {fileID: 2703038608088307586, guid: 13acc72cad8a74a98bce457d623d52ea, type: 3}
+      propertyPath: alInteractuar.m_PersistentCalls.m_Calls.Array.data[1].m_Mode
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 2703038608088307586, guid: 13acc72cad8a74a98bce457d623d52ea, type: 3}
+      propertyPath: alInteractuar.m_PersistentCalls.m_Calls.Array.data[1].m_Target
+      value: 
+      objectReference: {fileID: 1694398614}
+    - target: {fileID: 2703038608088307586, guid: 13acc72cad8a74a98bce457d623d52ea, type: 3}
+      propertyPath: alInteractuar.m_PersistentCalls.m_Calls.Array.data[1].m_CallState
+      value: 2
+      objectReference: {fileID: 0}
+    - target: {fileID: 2703038608088307586, guid: 13acc72cad8a74a98bce457d623d52ea, type: 3}
+      propertyPath: alInteractuar.m_PersistentCalls.m_Calls.Array.data[1].m_MethodName
+      value: ActivarInteraccion
+      objectReference: {fileID: 0}
+    - target: {fileID: 2703038608088307586, guid: 13acc72cad8a74a98bce457d623d52ea, type: 3}
+      propertyPath: alInteractuar.m_PersistentCalls.m_Calls.Array.data[1].m_TargetAssemblyTypeName
+      value: MovimientoPez, Assembly-CSharp
+      objectReference: {fileID: 0}
+    - target: {fileID: 2703038608088307586, guid: 13acc72cad8a74a98bce457d623d52ea, type: 3}
+      propertyPath: alInteractuar.m_PersistentCalls.m_Calls.Array.data[1].m_Arguments.m_ObjectArgumentAssemblyTypeName
+      value: UnityEngine.Object, UnityEngine
+      objectReference: {fileID: 0}
     - target: {fileID: 3212599475181338184, guid: 13acc72cad8a74a98bce457d623d52ea, type: 3}
       propertyPath: m_LocalPosition.x
       value: -7.89
@@ -4044,6 +4307,34 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 289633502}
     m_Modifications:
+    - target: {fileID: 429219511517170309, guid: 73d357794f4824b31a6c5ade9bf114b5, type: 3}
+      propertyPath: alInteractuar.m_PersistentCalls.m_Calls.Array.size
+      value: 2
+      objectReference: {fileID: 0}
+    - target: {fileID: 429219511517170309, guid: 73d357794f4824b31a6c5ade9bf114b5, type: 3}
+      propertyPath: alInteractuar.m_PersistentCalls.m_Calls.Array.data[1].m_Mode
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 429219511517170309, guid: 73d357794f4824b31a6c5ade9bf114b5, type: 3}
+      propertyPath: alInteractuar.m_PersistentCalls.m_Calls.Array.data[1].m_Target
+      value: 
+      objectReference: {fileID: 1694398614}
+    - target: {fileID: 429219511517170309, guid: 73d357794f4824b31a6c5ade9bf114b5, type: 3}
+      propertyPath: alInteractuar.m_PersistentCalls.m_Calls.Array.data[1].m_CallState
+      value: 2
+      objectReference: {fileID: 0}
+    - target: {fileID: 429219511517170309, guid: 73d357794f4824b31a6c5ade9bf114b5, type: 3}
+      propertyPath: alInteractuar.m_PersistentCalls.m_Calls.Array.data[1].m_MethodName
+      value: ActivarInteraccion
+      objectReference: {fileID: 0}
+    - target: {fileID: 429219511517170309, guid: 73d357794f4824b31a6c5ade9bf114b5, type: 3}
+      propertyPath: alInteractuar.m_PersistentCalls.m_Calls.Array.data[1].m_TargetAssemblyTypeName
+      value: MovimientoPez, Assembly-CSharp
+      objectReference: {fileID: 0}
+    - target: {fileID: 429219511517170309, guid: 73d357794f4824b31a6c5ade9bf114b5, type: 3}
+      propertyPath: alInteractuar.m_PersistentCalls.m_Calls.Array.data[1].m_Arguments.m_ObjectArgumentAssemblyTypeName
+      value: UnityEngine.Object, UnityEngine
+      objectReference: {fileID: 0}
     - target: {fileID: 5999426161189978435, guid: 73d357794f4824b31a6c5ade9bf114b5, type: 3}
       propertyPath: m_Name
       value: Regulador_Generadores
@@ -4541,7 +4832,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 7078722786959376655}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: mixamorig:RightShoulder
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -4557,7 +4848,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 6000407480093353879}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: mixamorig:RightArm
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -4588,7 +4879,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 7944685708238392086}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: transform4
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -4715,7 +5006,7 @@ GameObject:
   - component: {fileID: 5866666020357195011}
   - component: {fileID: 1694398614}
   - component: {fileID: 1694398613}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: pez_esqueleto
   m_TagString: Player
   m_Icon: {fileID: 0}
@@ -4762,7 +5053,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 5465940245919662061}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: mixamorig:Hips
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -4795,7 +5086,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 6452705233559832636}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: mixamorig:LeftToeBase
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -4819,7 +5110,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 4924644826924211503}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: ojoI
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -4835,7 +5126,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 5742672707234237566}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: mixamorig:Spine
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -4899,7 +5190,7 @@ GameObject:
   m_Component:
   - component: {fileID: 5402483787472931254}
   - component: {fileID: 5124528218817053676}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: cuerpo_pez1
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -5028,7 +5319,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 1852576806080972634}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: mixamorig:RightHand
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -5044,7 +5335,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 2420202490428913766}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: mixamorig:LeftShoulder
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -5060,7 +5351,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 8700783698214979860}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: mixamorig:HeadTop_End
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -5107,7 +5398,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 5560305332681080736}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: transform3
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -5123,7 +5414,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 7151331952249724495}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: mixamorig:LeftLeg
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -5139,7 +5430,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 2559285842312578705}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: mixamorig:LeftUpLeg
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -5155,7 +5446,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 5790330153386041906}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: brazoI
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -5187,7 +5478,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 5606935711655464587}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: piernaD
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -5312,7 +5603,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 2916570861803499066}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: mixamorig:RightToeBase
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -5328,7 +5619,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 9193981790262992472}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: transform7
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -5344,7 +5635,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 7410462539439162987}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: mixamorig:LeftForeArm
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -5360,7 +5651,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 6515712191909766272}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: mixamorig:Neck
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -5391,7 +5682,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 159923641793184723}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: transform9
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -5437,7 +5728,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 6502182840101039441}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: mixamorig:LeftHand
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -5453,7 +5744,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 1060805326907204951}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: transform6
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -5469,7 +5760,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 5477181765595985480}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: mixamorig:RightLeg
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -5603,7 +5894,7 @@ GameObject:
   - component: {fileID: 5124962517737916225}
   - component: {fileID: 1468936177418716961}
   - component: {fileID: 8395115707872690393}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: pajarita
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -5715,7 +6006,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 7040292904353492562}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: transform5
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -5731,7 +6022,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 366175169524410621}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: mixamorig:Spine2
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -5868,7 +6159,7 @@ GameObject:
   - component: {fileID: 2918299577447722455}
   - component: {fileID: 7189968236499064062}
   - component: {fileID: 2358143592819081866}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: desatascador
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -5884,7 +6175,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 8169382870359394514}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: mixamorig:RightUpLeg
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -5947,7 +6238,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 5339475747191106472}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: piernaI
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -5994,7 +6285,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 2348787448334526115}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: mixamorig:LeftFoot
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -6066,7 +6357,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 4435355438938228141}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: transform8
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -6098,7 +6389,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 5901452233576680954}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: mixamorig:Head
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -6130,7 +6421,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 4042427858027646442}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: mixamorig:LeftToe_End
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -6177,7 +6468,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 7576273074755451852}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: Cabeza_cuerpo
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -6208,7 +6499,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 8044669280285691544}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: mixamorig:RightToe_End
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -6304,7 +6595,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 608321760858529518}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: mixamorig:RightFoot
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -6351,7 +6642,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 5790970486189665194}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: mixamorig:LeftArm
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -6367,7 +6658,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 3494605099475416115}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: brazoId
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -6383,7 +6674,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 2563496968091209018}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: mixamorig:RightForeArm
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -6399,7 +6690,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 1202371030926661782}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: mixamorig:Spine1
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -6415,7 +6706,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 2217280126168338844}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: ojoD
   m_TagString: Untagged
   m_Icon: {fileID: 0}
