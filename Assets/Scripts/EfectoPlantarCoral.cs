@@ -2,22 +2,29 @@ using UnityEngine;
 
 public class EfectoPlantarCoral : MonoBehaviour
 {
-    public GameObject prefabCoral;
+    [Header("Configuración de Corales")]
+    public GameObject[] prefabsCorales;
     public Transform puntoPlantado;
-    bool plantado = false;
+
+    [Tooltip("Sube el coral para que su base apoye sobre la roca y no se hunda")]
+    public float alturaExtra = 0.5f;
+
+    private bool yaPlantado = false;
 
     public void Plantar()
     {
-        if (plantado || prefabCoral == null) return;
-        plantado = true;
+        if (yaPlantado || prefabsCorales == null || prefabsCorales.Length == 0) return;
 
-        Vector3 posicion = puntoPlantado != null ? puntoPlantado.position : transform.position;
-        Instantiate(prefabCoral, posicion, Quaternion.identity);
+        int indiceAleatorio = Random.Range(0, prefabsCorales.Length);
+        GameObject coralElegido = prefabsCorales[indiceAleatorio];
 
-        // Desactiva el Interactuable de esta zona (ya está plantado y no se puede repetir).
-        // Al desactivarlo se ejecuta su OnDisable, que libera la tecla E para las demás zonas.
-        // GetComponentInParent lo busca en este objeto o en su padre, por si el script está en un hijo.
-        Interactuable accion = GetComponentInParent<Interactuable>();
-        if (accion != null) accion.enabled = false;
+        Transform origen = puntoPlantado != null ? puntoPlantado : transform;
+
+        // Sumamos alturaExtra en Y para compensar que el pivote del 3D está en el centro
+        Vector3 posicionFinal = origen.position + Vector3.up * alturaExtra;
+        Quaternion rotacionAleatoria = Quaternion.Euler(0f, Random.Range(0f, 360f), 0f);
+
+        Instantiate(coralElegido, posicionFinal, rotacionAleatoria);
+        yaPlantado = true;
     }
 }
