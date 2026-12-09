@@ -68,11 +68,21 @@ public class MovimientoJugadora : MonoBehaviour
         if (direccion.magnitude > 1f) direccion.Normalize();   // evita ir más rápido en diagonal
 
         // Gira el modelo para que mire hacia donde se mueve
-        if (modeloVisual != null && direccion.sqrMagnitude > 0.01f)
+        if (modeloVisual != null)
         {
-            Quaternion destino = Quaternion.LookRotation(direccion, Vector3.up);
-            modeloVisual.rotation = Quaternion.RotateTowards(
-                modeloVisual.rotation, destino, velocidadGiroModelo * Time.deltaTime);
+            if (direccion.sqrMagnitude > 0.01f)
+            {
+                // Se mueve: el modelo mira hacia donde va
+                Quaternion destino = Quaternion.LookRotation(direccion, Vector3.up);
+                modeloVisual.rotation = Quaternion.RotateTowards(
+                    modeloVisual.rotation, destino, velocidadGiroModelo * Time.deltaTime);
+            }
+            else
+            {
+                // Parado: vuelve a mirar hacia delante (hacia donde apunta la cámara)
+                modeloVisual.rotation = Quaternion.RotateTowards(
+                    modeloVisual.rotation, transform.rotation, velocidadGiroModelo * Time.deltaTime);
+            }
         }
 
         Vector3 movimiento = direccion * velocidadActual + Vector3.up * velocidadVertical;
