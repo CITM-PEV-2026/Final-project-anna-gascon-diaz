@@ -12,8 +12,6 @@ GameObject:
   - component: {fileID: 6383213921753062243}
   - component: {fileID: 6840485632628650523}
   - component: {fileID: 5388410214105387250}
-  - component: {fileID: 5179123291603676539}
-  - component: {fileID: 8799758401615780629}
   - component: {fileID: 2161552930053492958}
   m_Layer: 0
   m_Name: Valvula_Oxigeno
@@ -35,7 +33,7 @@ Transform:
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
-  - {fileID: 8059471854792851090}
+  - {fileID: 8574139513377139344}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!33 &6383213921753062243
@@ -110,47 +108,12 @@ BoxCollider:
     serializedVersion: 2
     m_Bits: 0
   m_LayerOverridePriority: 0
-  m_IsTrigger: 0
+  m_IsTrigger: 1
   m_ProvidesContacts: 0
   m_Enabled: 1
   serializedVersion: 3
   m_Size: {x: 6.2105684, y: 9.857966, z: 4.7962723}
   m_Center: {x: -0.9676771, y: 3.907926, z: 6.2154636}
---- !u!65 &5179123291603676539
-BoxCollider:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 3237175246719972970}
-  m_Material: {fileID: 0}
-  m_IncludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_ExcludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_LayerOverridePriority: 0
-  m_IsTrigger: 1
-  m_ProvidesContacts: 0
-  m_Enabled: 1
-  serializedVersion: 3
-  m_Size: {x: 6.317327, y: 9.815853, z: 4.754158}
-  m_Center: {x: -0.96767735, y: 3.9079266, z: 6.2154636}
---- !u!114 &8799758401615780629
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 3237175246719972970}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: f31827ec8842842ab8161ba310a0b52a, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::EfectoBoton
-  hundimiento: 0.05
-  colorActivo: {r: 0, g: 1, b: 0, a: 1}
 --- !u!114 &2161552930053492958
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -170,7 +133,7 @@ MonoBehaviour:
   alInteractuar:
     m_PersistentCalls:
       m_Calls:
-      - m_Target: {fileID: 8799758401615780629}
+      - m_Target: {fileID: 0}
         m_TargetAssemblyTypeName: EfectoBoton, Assembly-CSharp
         m_MethodName: Pulsar
         m_Mode: 1
@@ -182,7 +145,7 @@ MonoBehaviour:
           m_StringArgument: 
           m_BoolArgument: 0
         m_CallState: 2
---- !u!1001 &1906631302657282257
+--- !u!1001 &238760701040297171
 PrefabInstance:
   m_ObjectHideFlags: 0
   serializedVersion: 2
@@ -190,10 +153,18 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 6056837731667831271}
     m_Modifications:
+    - target: {fileID: 833025567747304367, guid: 897d6e6a8f2e64b058449284ba2d8afb, type: 3}
+      propertyPath: 'm_Materials.Array.data[0]'
+      value: 
+      objectReference: {fileID: 2100000, guid: 5003ad050bb02414db952b29a0f5657a, type: 2}
     - target: {fileID: 3873994624604850775, guid: 897d6e6a8f2e64b058449284ba2d8afb, type: 3}
       propertyPath: m_Name
       value: oxygen_valve
       objectReference: {fileID: 0}
+    - target: {fileID: 5155647859695808587, guid: 897d6e6a8f2e64b058449284ba2d8afb, type: 3}
+      propertyPath: 'm_Materials.Array.data[0]'
+      value: 
+      objectReference: {fileID: 2100000, guid: a91a5db23d12f45fb9850fd6042eab97, type: 2}
     - target: {fileID: 8479514908934319683, guid: 897d6e6a8f2e64b058449284ba2d8afb, type: 3}
       propertyPath: m_LocalPosition.x
       value: 0
@@ -212,15 +183,15 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 8479514908934319683, guid: 897d6e6a8f2e64b058449284ba2d8afb, type: 3}
       propertyPath: m_LocalRotation.x
-      value: 0
+      value: -0
       objectReference: {fileID: 0}
     - target: {fileID: 8479514908934319683, guid: 897d6e6a8f2e64b058449284ba2d8afb, type: 3}
       propertyPath: m_LocalRotation.y
-      value: 0
+      value: -0
       objectReference: {fileID: 0}
     - target: {fileID: 8479514908934319683, guid: 897d6e6a8f2e64b058449284ba2d8afb, type: 3}
       propertyPath: m_LocalRotation.z
-      value: 0
+      value: -0
       objectReference: {fileID: 0}
     - target: {fileID: 8479514908934319683, guid: 897d6e6a8f2e64b058449284ba2d8afb, type: 3}
       propertyPath: m_LocalEulerAnglesHint.x
@@ -240,8 +211,8 @@ PrefabInstance:
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 897d6e6a8f2e64b058449284ba2d8afb, type: 3}
---- !u!4 &8059471854792851090 stripped
+--- !u!4 &8574139513377139344 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 8479514908934319683, guid: 897d6e6a8f2e64b058449284ba2d8afb, type: 3}
-  m_PrefabInstance: {fileID: 1906631302657282257}
+  m_PrefabInstance: {fileID: 238760701040297171}
   m_PrefabAsset: {fileID: 0}

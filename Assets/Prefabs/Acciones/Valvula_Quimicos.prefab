@@ -11,9 +11,7 @@ GameObject:
   - component: {fileID: 6893617086187134441}
   - component: {fileID: 5582523075540563034}
   - component: {fileID: 7190373221905207260}
-  - component: {fileID: 6593832167139358373}
   - component: {fileID: 3976749656982221675}
-  - component: {fileID: 2106039230464978201}
   - component: {fileID: 2550861254688725607}
   m_Layer: 0
   m_Name: Valvula_Quimicos
@@ -31,12 +29,11 @@ Transform:
   m_GameObject: {fileID: 7448287703591918271}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: 10.34, y: 0.5, z: 7.18}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
-  - {fileID: 8045353406365879076}
-  - {fileID: 5235408826571798188}
+  - {fileID: 69806486092335770}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!33 &5582523075540563034
@@ -96,27 +93,6 @@ MeshRenderer:
   m_SortingOrder: 0
   m_MaskInteraction: 0
   m_AdditionalVertexStreams: {fileID: 0}
---- !u!65 &6593832167139358373
-BoxCollider:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 7448287703591918271}
-  m_Material: {fileID: 0}
-  m_IncludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_ExcludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_LayerOverridePriority: 0
-  m_IsTrigger: 0
-  m_ProvidesContacts: 0
-  m_Enabled: 1
-  serializedVersion: 3
-  m_Size: {x: 12.522105, y: 30.890953, z: 18.871237}
-  m_Center: {x: -0.30266905, y: 13.092224, z: 0.13639927}
 --- !u!65 &3976749656982221675
 BoxCollider:
   m_ObjectHideFlags: 0
@@ -136,22 +112,8 @@ BoxCollider:
   m_ProvidesContacts: 0
   m_Enabled: 1
   serializedVersion: 3
-  m_Size: {x: 12.423828, y: 30.865221, z: 18.75007}
-  m_Center: {x: -0.20298958, y: 13.037166, z: 0.04187298}
---- !u!114 &2106039230464978201
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 7448287703591918271}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: f31827ec8842842ab8161ba310a0b52a, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::EfectoBoton
-  hundimiento: 0.05
-  colorActivo: {r: 1, g: 0.08614111, b: 0, a: 1}
+  m_Size: {x: 2, y: 3, z: 2}
+  m_Center: {x: -1.74, y: 1.61, z: 0}
 --- !u!114 &2550861254688725607
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -171,7 +133,7 @@ MonoBehaviour:
   alInteractuar:
     m_PersistentCalls:
       m_Calls:
-      - m_Target: {fileID: 2106039230464978201}
+      - m_Target: {fileID: 0}
         m_TargetAssemblyTypeName: EfectoBoton, Assembly-CSharp
         m_MethodName: Pulsar
         m_Mode: 1
@@ -183,7 +145,7 @@ MonoBehaviour:
           m_StringArgument: 
           m_BoolArgument: 0
         m_CallState: 2
---- !u!1001 &5705306375383208263
+--- !u!1001 &5690734909927060214
 PrefabInstance:
   m_ObjectHideFlags: 0
   serializedVersion: 2
@@ -191,119 +153,81 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 6893617086187134441}
     m_Modifications:
-    - target: {fileID: -8679921383154817045, guid: 463bd73dd907543ee8fa38826d95adf2, type: 3}
+    - target: {fileID: 115794155131674862, guid: 20e1982e14282452591337e18b7adc5f, type: 3}
+      propertyPath: m_Name
+      value: interruptor_vertido_quim
+      objectReference: {fileID: 0}
+    - target: {fileID: 5620929523564460140, guid: 20e1982e14282452591337e18b7adc5f, type: 3}
+      propertyPath: m_LocalScale.x
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 5620929523564460140, guid: 20e1982e14282452591337e18b7adc5f, type: 3}
+      propertyPath: m_LocalScale.y
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 5620929523564460140, guid: 20e1982e14282452591337e18b7adc5f, type: 3}
+      propertyPath: m_LocalScale.z
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 5620929523564460140, guid: 20e1982e14282452591337e18b7adc5f, type: 3}
       propertyPath: m_LocalPosition.x
       value: 0
       objectReference: {fileID: 0}
-    - target: {fileID: -8679921383154817045, guid: 463bd73dd907543ee8fa38826d95adf2, type: 3}
+    - target: {fileID: 5620929523564460140, guid: 20e1982e14282452591337e18b7adc5f, type: 3}
       propertyPath: m_LocalPosition.y
       value: 0
       objectReference: {fileID: 0}
-    - target: {fileID: -8679921383154817045, guid: 463bd73dd907543ee8fa38826d95adf2, type: 3}
+    - target: {fileID: 5620929523564460140, guid: 20e1982e14282452591337e18b7adc5f, type: 3}
       propertyPath: m_LocalPosition.z
       value: 0
       objectReference: {fileID: 0}
-    - target: {fileID: -8679921383154817045, guid: 463bd73dd907543ee8fa38826d95adf2, type: 3}
+    - target: {fileID: 5620929523564460140, guid: 20e1982e14282452591337e18b7adc5f, type: 3}
       propertyPath: m_LocalRotation.w
       value: 1
       objectReference: {fileID: 0}
-    - target: {fileID: -8679921383154817045, guid: 463bd73dd907543ee8fa38826d95adf2, type: 3}
+    - target: {fileID: 5620929523564460140, guid: 20e1982e14282452591337e18b7adc5f, type: 3}
       propertyPath: m_LocalRotation.x
-      value: 0
+      value: -0
       objectReference: {fileID: 0}
-    - target: {fileID: -8679921383154817045, guid: 463bd73dd907543ee8fa38826d95adf2, type: 3}
+    - target: {fileID: 5620929523564460140, guid: 20e1982e14282452591337e18b7adc5f, type: 3}
       propertyPath: m_LocalRotation.y
       value: -0
       objectReference: {fileID: 0}
-    - target: {fileID: -8679921383154817045, guid: 463bd73dd907543ee8fa38826d95adf2, type: 3}
+    - target: {fileID: 5620929523564460140, guid: 20e1982e14282452591337e18b7adc5f, type: 3}
       propertyPath: m_LocalRotation.z
       value: -0
       objectReference: {fileID: 0}
-    - target: {fileID: -8679921383154817045, guid: 463bd73dd907543ee8fa38826d95adf2, type: 3}
+    - target: {fileID: 5620929523564460140, guid: 20e1982e14282452591337e18b7adc5f, type: 3}
       propertyPath: m_LocalEulerAnglesHint.x
       value: 0
       objectReference: {fileID: 0}
-    - target: {fileID: -8679921383154817045, guid: 463bd73dd907543ee8fa38826d95adf2, type: 3}
+    - target: {fileID: 5620929523564460140, guid: 20e1982e14282452591337e18b7adc5f, type: 3}
       propertyPath: m_LocalEulerAnglesHint.y
       value: 0
       objectReference: {fileID: 0}
-    - target: {fileID: -8679921383154817045, guid: 463bd73dd907543ee8fa38826d95adf2, type: 3}
+    - target: {fileID: 5620929523564460140, guid: 20e1982e14282452591337e18b7adc5f, type: 3}
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
-    - target: {fileID: 919132149155446097, guid: 463bd73dd907543ee8fa38826d95adf2, type: 3}
-      propertyPath: m_Name
-      value: Valvula_Quimica_Base_Fija
+    - target: {fileID: 5620929523564460140, guid: 20e1982e14282452591337e18b7adc5f, type: 3}
+      propertyPath: m_ConstrainProportionsScale
+      value: 1
       objectReference: {fileID: 0}
+    - target: {fileID: 5857486791688976889, guid: 20e1982e14282452591337e18b7adc5f, type: 3}
+      propertyPath: 'm_Materials.Array.data[0]'
+      value: 
+      objectReference: {fileID: 2100000, guid: 0db058c956cba4dc9a8c93f9e84c58ed, type: 2}
+    - target: {fileID: 8755456882261171822, guid: 20e1982e14282452591337e18b7adc5f, type: 3}
+      propertyPath: 'm_Materials.Array.data[0]'
+      value: 
+      objectReference: {fileID: 2100000, guid: 1b44c7da81c79414eaeef4215c3f7120, type: 2}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
     m_AddedComponents: []
-  m_SourcePrefab: {fileID: 100100000, guid: 463bd73dd907543ee8fa38826d95adf2, type: 3}
---- !u!4 &5235408826571798188 stripped
+  m_SourcePrefab: {fileID: 100100000, guid: 20e1982e14282452591337e18b7adc5f, type: 3}
+--- !u!4 &69806486092335770 stripped
 Transform:
-  m_CorrespondingSourceObject: {fileID: -8679921383154817045, guid: 463bd73dd907543ee8fa38826d95adf2, type: 3}
-  m_PrefabInstance: {fileID: 5705306375383208263}
-  m_PrefabAsset: {fileID: 0}
---- !u!1001 &7506496937182866639
-PrefabInstance:
-  m_ObjectHideFlags: 0
-  serializedVersion: 2
-  m_Modification:
-    serializedVersion: 3
-    m_TransformParent: {fileID: 6893617086187134441}
-    m_Modifications:
-    - target: {fileID: -8679921383154817045, guid: 8f38fcd383baa44e8bf9ca6365abfb02, type: 3}
-      propertyPath: m_LocalPosition.x
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: -8679921383154817045, guid: 8f38fcd383baa44e8bf9ca6365abfb02, type: 3}
-      propertyPath: m_LocalPosition.y
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: -8679921383154817045, guid: 8f38fcd383baa44e8bf9ca6365abfb02, type: 3}
-      propertyPath: m_LocalPosition.z
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: -8679921383154817045, guid: 8f38fcd383baa44e8bf9ca6365abfb02, type: 3}
-      propertyPath: m_LocalRotation.w
-      value: 1
-      objectReference: {fileID: 0}
-    - target: {fileID: -8679921383154817045, guid: 8f38fcd383baa44e8bf9ca6365abfb02, type: 3}
-      propertyPath: m_LocalRotation.x
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: -8679921383154817045, guid: 8f38fcd383baa44e8bf9ca6365abfb02, type: 3}
-      propertyPath: m_LocalRotation.y
-      value: -0
-      objectReference: {fileID: 0}
-    - target: {fileID: -8679921383154817045, guid: 8f38fcd383baa44e8bf9ca6365abfb02, type: 3}
-      propertyPath: m_LocalRotation.z
-      value: -0
-      objectReference: {fileID: 0}
-    - target: {fileID: -8679921383154817045, guid: 8f38fcd383baa44e8bf9ca6365abfb02, type: 3}
-      propertyPath: m_LocalEulerAnglesHint.x
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: -8679921383154817045, guid: 8f38fcd383baa44e8bf9ca6365abfb02, type: 3}
-      propertyPath: m_LocalEulerAnglesHint.y
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: -8679921383154817045, guid: 8f38fcd383baa44e8bf9ca6365abfb02, type: 3}
-      propertyPath: m_LocalEulerAnglesHint.z
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 919132149155446097, guid: 8f38fcd383baa44e8bf9ca6365abfb02, type: 3}
-      propertyPath: m_Name
-      value: Valvula_Quimica_Palanca_Movil
-      objectReference: {fileID: 0}
-    m_RemovedComponents: []
-    m_RemovedGameObjects: []
-    m_AddedGameObjects: []
-    m_AddedComponents: []
-  m_SourcePrefab: {fileID: 100100000, guid: 8f38fcd383baa44e8bf9ca6365abfb02, type: 3}
---- !u!4 &8045353406365879076 stripped
-Transform:
-  m_CorrespondingSourceObject: {fileID: -8679921383154817045, guid: 8f38fcd383baa44e8bf9ca6365abfb02, type: 3}
-  m_PrefabInstance: {fileID: 7506496937182866639}
+  m_CorrespondingSourceObject: {fileID: 5620929523564460140, guid: 20e1982e14282452591337e18b7adc5f, type: 3}
+  m_PrefabInstance: {fileID: 5690734909927060214}
   m_PrefabAsset: {fileID: 0}
