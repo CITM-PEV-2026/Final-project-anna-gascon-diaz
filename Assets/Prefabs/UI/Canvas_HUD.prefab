@@ -12,7 +12,6 @@ GameObject:
   - component: {fileID: 8981077355137354239}
   - component: {fileID: 6901279597329791895}
   - component: {fileID: 5452175827125843516}
-  - component: {fileID: 5317845207812796455}
   - component: {fileID: 984139717459469572}
   m_Layer: 5
   m_Name: Canvas_HUD
@@ -106,20 +105,6 @@ MonoBehaviour:
   m_BlockingMask:
     serializedVersion: 2
     m_Bits: 4294967295
---- !u!114 &5317845207812796455
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 2349688253852340764}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: f6e062c8022c96d4ba66bb8df582f1c2, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::AvisoInteraccion
-  textoAviso: {fileID: 1373955240391691686}
-  fondoAviso: {fileID: 0}
 --- !u!114 &984139717459469572
 MonoBehaviour:
   m_ObjectHideFlags: 0
