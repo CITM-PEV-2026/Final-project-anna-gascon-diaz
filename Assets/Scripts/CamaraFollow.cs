@@ -3,45 +3,47 @@ using UnityEngine.InputSystem;
 
 public class CamaraFollow : MonoBehaviour
 {
-    public Transform player;          // Personaje al que sigue la cámara
-    public float distancia = 8f;      // Distancia entre la cámara y el personaje
-    public float altura = 2f;         // Altura del punto al que mira la cámara
+    public Transform player;           // Personaje al que sigue la cámara
+    public float distancia = 8f;       // Distancia entre la cámara y el personaje
+    public float altura = 2f;          // Altura del punto al que mira la cámara
     public float sensibilidad = 0.15f; // Sensibilidad del ratón
 
-    float giroX = 0f;
-    float giroY = 35f;
+    float giroY = 15f;                 // Inclinación vertical
+
+    void Start()
+    {
+        // Esconde el cursor y lo mantiene en el centro de la pantalla.
+        Cursor.lockState = CursorLockMode.Locked;
+        Cursor.visible = false;
+    }
 
     void LateUpdate()
     {
         if (player == null) return;
 
-        // Solo podemos girar libremente la cámara
-        // mientras mantenemos pulsado el botón derecho del ratón.
-        if (Mouse.current != null &&
-            Mouse.current.rightButton.isPressed)
+        // Con Escape se libera el cursor para poder salir del juego.
+        if (Keyboard.current != null && Keyboard.current.escapeKey.wasPressedThisFrame)
+        {
+            Cursor.lockState = CursorLockMode.None;
+            Cursor.visible = true;
+        }
+
+        if (Mouse.current != null && Cursor.lockState == CursorLockMode.Locked)
         {
             Vector2 raton = Mouse.current.delta.ReadValue();
 
-            giroX += raton.x * sensibilidad;
-            giroY -= raton.y * sensibilidad;
+            // El ratón en horizontal gira al personaje (y la cámara con él).
+            player.Rotate(0f, raton.x * sensibilidad, 0f);
 
-            // Limitamos la inclinación vertical de la cámara.
+            // El ratón en vertical inclina la cámara.
+            giroY -= raton.y * sensibilidad;
             giroY = Mathf.Clamp(giroY, 10f, 60f);
         }
 
-        // Sumamos el giro del personaje para que la cámara
-        // siga su dirección cuando se mueve.
-        Quaternion rotacion = Quaternion.Euler(
-            giroY, player.eulerAngles.y + giroX, 0f);
-
-        // Punto del personaje al que mira la cámara.
+        Quaternion rotacion = Quaternion.Euler(giroY, player.eulerAngles.y, 0f);
         Vector3 objetivo = player.position + Vector3.up * altura;
 
-        // Colocamos la cámara a la distancia establecida.
-        transform.position = objetivo +
-            rotacion * new Vector3(0, 0, -distancia);
-
-        // La cámara siempre mira hacia el personaje.
+        transform.position = objetivo + rotacion * new Vector3(0, 0, -distancia);
         transform.LookAt(objetivo);
     }
 }

@@ -15,6 +15,10 @@ public class MovimientoJugadora : MonoBehaviour
     public float fuerzaSalto = 5f;            // Velocidad vertical inicial al saltar
     public float gravedad = -9.8f;            // Gravedad que hace que el personaje vuelva al suelo
 
+    [Header("Orientación del modelo")]
+    public Transform modeloVisual;            // Arrastra aquí Pez_Visual
+    public float velocidadGiroModelo = 540f;  // Grados por segundo al girar hacia la dirección
+
     CharacterController cc;
     float velocidadVertical;
 
@@ -39,9 +43,6 @@ public class MovimientoJugadora : MonoBehaviour
         if (moveAction == null) return;
         Vector2 input = moveAction.action.ReadValue<Vector2>();   // x = A/D, y = W/S
 
-        // A/D gira, W/S avanza o retrocede
-        transform.Rotate(0, input.x * velocidadGiro * Time.deltaTime, 0);
-
         // Velocidad normal; si se mantiene la acción Run (Shift), velocidad de carrera
         float velocidadActual = velocidad;
         if (runAction != null && runAction.action.IsPressed())
@@ -62,8 +63,19 @@ public class MovimientoJugadora : MonoBehaviour
             velocidadVertical += gravedad * Time.deltaTime;
         }
 
-        Vector3 movimiento = transform.forward * input.y * velocidadActual
-                           + Vector3.up * velocidadVertical;
+        // Dirección en la que quiere moverse (respecto a hacia donde mira la jugadora)
+        Vector3 direccion = transform.forward * input.y + transform.right * input.x;
+        if (direccion.magnitude > 1f) direccion.Normalize();   // evita ir más rápido en diagonal
+
+        // Gira el modelo para que mire hacia donde se mueve
+        if (modeloVisual != null && direccion.sqrMagnitude > 0.01f)
+        {
+            Quaternion destino = Quaternion.LookRotation(direccion, Vector3.up);
+            modeloVisual.rotation = Quaternion.RotateTowards(
+                modeloVisual.rotation, destino, velocidadGiroModelo * Time.deltaTime);
+        }
+
+        Vector3 movimiento = direccion * velocidadActual + Vector3.up * velocidadVertical;
 
         cc.Move(movimiento * Time.deltaTime);
     }
