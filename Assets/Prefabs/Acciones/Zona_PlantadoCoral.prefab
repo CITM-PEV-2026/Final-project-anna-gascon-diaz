@@ -197,7 +197,7 @@ MonoBehaviour:
   - {fileID: 3403412094260444885, guid: 26a786a30d76b4711b462630fd2ea361, type: 3}
   - {fileID: 1862106785402127129, guid: 22e667fcc2a824f5b8190cfba8805299, type: 3}
   puntoPlantado: {fileID: 4624108887074537631}
-  alturaExtra: 0.6
+  alturaExtra: 0
 --- !u!1001 &7388471063441211609
 PrefabInstance:
   m_ObjectHideFlags: 0
