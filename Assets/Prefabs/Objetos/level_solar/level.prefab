@@ -85,8 +85,8 @@ BoxCollider:
   m_ProvidesContacts: 0
   m_Enabled: 1
   serializedVersion: 3
-  m_Size: {x: 1, y: 1, z: 1}
-  m_Center: {x: 0, y: 0, z: 0}
+  m_Size: {x: 3.9548264, y: 7.31586, z: 3.711977}
+  m_Center: {x: -11.415293, y: 5.402409, z: 4.435622}
 --- !u!1001 &5618081840960274626
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -147,6 +147,10 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 812587147760500976, guid: 6fb06d883d288405989c67a9d31fa147, type: 3}
+      propertyPath: 'm_Materials.Array.data[0]'
+      value: 
+      objectReference: {fileID: 2100000, guid: 14417e2e22f854d85a98a15085278a0d, type: 2}
     - target: {fileID: 919132149155446097, guid: 6fb06d883d288405989c67a9d31fa147, type: 3}
       propertyPath: m_Name
       value: body_level
@@ -209,6 +213,10 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 5314255824458070, guid: c7bb4f9a21e3c456cab62a12fdb50c83, type: 3}
+      propertyPath: 'm_Materials.Array.data[0]'
+      value: 
+      objectReference: {fileID: 2100000, guid: 9baed4720fe854f7fb3009875eadf083, type: 2}
     - target: {fileID: 919132149155446097, guid: c7bb4f9a21e3c456cab62a12fdb50c83, type: 3}
       propertyPath: m_Name
       value: fix_level
@@ -224,6 +232,14 @@ PrefabInstance:
     - target: {fileID: 974600322936794481, guid: c7bb4f9a21e3c456cab62a12fdb50c83, type: 3}
       propertyPath: m_LocalScale.z
       value: 0.5
+      objectReference: {fileID: 0}
+    - target: {fileID: 974600322936794481, guid: c7bb4f9a21e3c456cab62a12fdb50c83, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 0.118
+      objectReference: {fileID: 0}
+    - target: {fileID: 974600322936794481, guid: c7bb4f9a21e3c456cab62a12fdb50c83, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: -0.243
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []

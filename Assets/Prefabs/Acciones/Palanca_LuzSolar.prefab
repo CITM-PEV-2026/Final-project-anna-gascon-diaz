@@ -31,7 +31,7 @@ Transform:
   m_GameObject: {fileID: 7311498940512960991}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: -4.39, y: 0.5, z: 7.18}
+  m_LocalPosition: {x: 0, y: 0.04, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
@@ -110,7 +110,7 @@ BoxCollider:
     serializedVersion: 2
     m_Bits: 0
   m_LayerOverridePriority: 0
-  m_IsTrigger: 0
+  m_IsTrigger: 1
   m_ProvidesContacts: 0
   m_Enabled: 1
   serializedVersion: 3
@@ -194,13 +194,17 @@ PrefabInstance:
       propertyPath: m_Name
       value: level
       objectReference: {fileID: 0}
+    - target: {fileID: 5094006720499449906, guid: 29bc6353fa7e8483bbd85c7808a7d4fc, type: 3}
+      propertyPath: 'm_Materials.Array.data[0]'
+      value: 
+      objectReference: {fileID: 2100000, guid: 24cf57070b51742d39536f1106300089, type: 2}
     - target: {fileID: 5806905627636639500, guid: 29bc6353fa7e8483bbd85c7808a7d4fc, type: 3}
       propertyPath: m_LocalPosition.x
-      value: 0
+      value: -0.06
       objectReference: {fileID: 0}
     - target: {fileID: 5806905627636639500, guid: 29bc6353fa7e8483bbd85c7808a7d4fc, type: 3}
       propertyPath: m_LocalPosition.y
-      value: 0
+      value: -0.06
       objectReference: {fileID: 0}
     - target: {fileID: 5806905627636639500, guid: 29bc6353fa7e8483bbd85c7808a7d4fc, type: 3}
       propertyPath: m_LocalPosition.z
@@ -233,6 +237,18 @@ PrefabInstance:
     - target: {fileID: 5806905627636639500, guid: 29bc6353fa7e8483bbd85c7808a7d4fc, type: 3}
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6973788807971142049, guid: 29bc6353fa7e8483bbd85c7808a7d4fc, type: 3}
+      propertyPath: 'm_Materials.Array.data[0]'
+      value: 
+      objectReference: {fileID: 2100000, guid: c07bcc17b547f4820ac60ac64996a4d7, type: 2}
+    - target: {fileID: 7877718673287251334, guid: 29bc6353fa7e8483bbd85c7808a7d4fc, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: 0.05
+      objectReference: {fileID: 0}
+    - target: {fileID: 7877718673287251334, guid: 29bc6353fa7e8483bbd85c7808a7d4fc, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: -0.06
       objectReference: {fileID: 0}
     m_RemovedComponents:
     - {fileID: 6792906881871541280, guid: 29bc6353fa7e8483bbd85c7808a7d4fc, type: 3}

@@ -147,6 +147,10 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: -7635826562936255635, guid: 095bd14dd95fa427dbeb468324254a14, type: 3}
+      propertyPath: 'm_Materials.Array.data[0]'
+      value: 
+      objectReference: {fileID: 2100000, guid: 6e853a415f03343cda796ba12d47a5cc, type: 2}
     - target: {fileID: 919132149155446097, guid: 095bd14dd95fa427dbeb468324254a14, type: 3}
       propertyPath: m_Name
       value: Boton_Movil
@@ -229,6 +233,10 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: -7635826562936255635, guid: ce0d5e427f75f41c9b761e083c878bbf, type: 3}
+      propertyPath: 'm_Materials.Array.data[0]'
+      value: 
+      objectReference: {fileID: 2100000, guid: 6e853a415f03343cda796ba12d47a5cc, type: 2}
     - target: {fileID: 919132149155446097, guid: ce0d5e427f75f41c9b761e083c878bbf, type: 3}
       propertyPath: m_Name
       value: Boton_Base_Fija

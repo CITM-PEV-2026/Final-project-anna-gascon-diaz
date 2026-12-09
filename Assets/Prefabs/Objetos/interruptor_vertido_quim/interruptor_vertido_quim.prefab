@@ -125,6 +125,10 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: -7635826562936255635, guid: 463bd73dd907543ee8fa38826d95adf2, type: 3}
+      propertyPath: 'm_Materials.Array.data[0]'
+      value: 
+      objectReference: {fileID: 2100000, guid: 5003ad050bb02414db952b29a0f5657a, type: 2}
     - target: {fileID: 919132149155446097, guid: 463bd73dd907543ee8fa38826d95adf2, type: 3}
       propertyPath: m_Name
       value: Valvula_Quimica_Base_Fija
@@ -199,6 +203,10 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: -7635826562936255635, guid: 8f38fcd383baa44e8bf9ca6365abfb02, type: 3}
+      propertyPath: 'm_Materials.Array.data[0]'
+      value: 
+      objectReference: {fileID: 2100000, guid: a91a5db23d12f45fb9850fd6042eab97, type: 2}
     - target: {fileID: 919132149155446097, guid: 8f38fcd383baa44e8bf9ca6365abfb02, type: 3}
       propertyPath: m_Name
       value: Valvula_Quimica_Palanca_Movil
