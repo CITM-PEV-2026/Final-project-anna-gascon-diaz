@@ -3,28 +3,28 @@ using TMPro;
 
 public class AvisoInteraccion : MonoBehaviour
 {
-    public TMP_Text textoAviso; // Para arrastrar el texto del Canvas
+    public TMP_Text textoAviso;
+    public GameObject fondoAviso;
 
     void Start()
     {
-        // Al empezar la partida no mostramos ningún aviso.
         textoAviso.text = "";
+        fondoAviso.SetActive(false);
     }
 
     void Update()
     {
-        // Obtenemos el objeto interactuable que está activo.
         Interactuable objeto = Interactuable.Activo;
 
-        // Si hay un objeto cerca, mostramos su nombre de acción.
         if (objeto != null)
         {
             textoAviso.text = "E — " + objeto.nombreAccion;
+            fondoAviso.SetActive(true);
         }
         else
         {
-            // Si la jugadora se aleja, desaparece el texto.
             textoAviso.text = "";
+            fondoAviso.SetActive(false);
         }
     }
 }
