@@ -163,8 +163,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::Interactuable
   interactAction: {fileID: -6505854117034857441, guid: 3081487a6279d494a86864be29d00ea2, type: 3}
   nombreAccion: Plantar esquejes de coral
-  valor: 0.2
-  tiempoEspera: 0
+  valor: 0.05
+  tiempoEspera: 90
   alInteractuar:
     m_PersistentCalls:
       m_Calls:
@@ -198,6 +198,7 @@ MonoBehaviour:
   - {fileID: 1862106785402127129, guid: 22e667fcc2a824f5b8190cfba8805299, type: 3}
   puntoPlantado: {fileID: 4624108887074537631}
   alturaExtra: 0
+  duracionVida: 90
 --- !u!1001 &7388471063441211609
 PrefabInstance:
   m_ObjectHideFlags: 0
