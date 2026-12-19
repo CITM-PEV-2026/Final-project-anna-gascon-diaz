@@ -15,6 +15,10 @@ public class Interactuable : MonoBehaviour
     [Header("Efecto local (se conecta desde el inspector)")]
     public UnityEvent alInteractuar;
 
+    [Header("Alarma Roja (opcional)")]
+    public bool completaAccionAlarma = false;
+    public TipoAccionAlarma tipoAccionAlarma;
+
     // Guarda cuál es el ÚNICO interactuable activo en este momento
     static Interactuable interactuableActivo = null;
     // Permite que el aviso contextual consulte qué objeto está activo.
@@ -80,6 +84,12 @@ public class Interactuable : MonoBehaviour
         ultimoUso = Time.time;
         alInteractuar.Invoke();                              // efecto local
         WorldStateManager.Instance.AddModifier(valor);       // efecto global
+
+        if (completaAccionAlarma && AlarmaRojaManager.Instance != null)
+        {
+            AlarmaRojaManager.Instance.NotificarAccionCompletada(tipoAccionAlarma);
+        }
+
         Debug.Log($"[INTERACCIÓN] {gameObject.name} ({nombreAccion}) -> Valor: {valor:+0.00;-0.00}");
     }
 }
