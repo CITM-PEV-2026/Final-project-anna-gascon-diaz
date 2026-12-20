@@ -1,8 +1,10 @@
-
 using UnityEngine;
 
 public class CoralReactor : ReactorEstado
 {
+
+public float estadoVisible;   // solo para depurar
+
     [Header("Corales")]
     public Renderer[] corales;
 
@@ -21,6 +23,7 @@ public class CoralReactor : ReactorEstado
 
     Renderer[] renderers;
     MaterialPropertyBlock propiedades;
+    GameObject jugador;
 
     static readonly int ColorId = Shader.PropertyToID("_BaseColor");
     static readonly int EmissionId = Shader.PropertyToID("_EmissionColor");
@@ -33,6 +36,7 @@ public class CoralReactor : ReactorEstado
 
         renderers = corales;
         propiedades = new MaterialPropertyBlock();
+        jugador = GameObject.FindGameObjectWithTag("Player");
 
         if (renderers == null) return;
 
@@ -41,60 +45,57 @@ public class CoralReactor : ReactorEstado
 
     protected override void Aplicar(float valor)
     {
-        float t = Normalizar(valor);
-
         if (renderers == null) return;
+
+        float t = Normalizar(valor);
+        Color color = Color.Lerp(colorDistopia, colorUtopia, t);
+        float emision = Mathf.Lerp(emisionDistopia, emisionUtopia, t);
 
         foreach (Renderer r in renderers)
         {
             if (r == null) continue;
 
             r.GetPropertyBlock(propiedades);
-
-            Color color = Color.Lerp(colorDistopia, colorUtopia, t);
-            float emision = Mathf.Lerp(emisionDistopia, emisionUtopia, t);
-
             propiedades.SetColor(ColorId, color);
             propiedades.SetColor(EmissionId, colorBrillo * emision * brilloActual);
-
             r.SetPropertyBlock(propiedades);
         }
     }
-protected virtual void Update()
-{
 
-    if (renderers == null) return;
-
-    GameObject jugador = GameObject.FindGameObjectWithTag("Player");
-
-    float brilloObjetivo = 0f;
-
-    if (jugador != null && Normalizar(estadoActual) > 0.5f)
+    // Importante: este Update sustituye al de ReactorEstado, así que
+    // hay que repetir aquí el suavizado del estado.
+    protected virtual void Update()
     {
-        foreach (Renderer r in renderers)
+        estadoActual = Mathf.MoveTowards(estadoActual, estadoObjetivo,
+                                         velocidadCambio * Time.deltaTime);
+
+        estadoVisible = estadoActual;                                 
+
+        if (renderers == null) return;
+
+        if (jugador == null)
+            jugador = GameObject.FindGameObjectWithTag("Player");
+
+        float brilloObjetivo = 0f;
+
+        if (jugador != null && Normalizar(estadoActual) > 0.5f)
         {
-            if (r == null) continue;
-
-            float distancia = Vector3.Distance(
-                jugador.transform.position,
-                r.bounds.center
-            );
-
-            if (distancia < distanciaBrillo)
+            foreach (Renderer r in renderers)
             {
-                brilloObjetivo = 1f;
-                break;
+                if (r == null) continue;
+
+                float distancia = Vector3.Distance(jugador.transform.position, r.bounds.center);
+                if (distancia < distanciaBrillo)
+                {
+                    brilloObjetivo = 1f;
+                    break;
+                }
             }
         }
+
+        brilloActual = Mathf.MoveTowards(brilloActual, brilloObjetivo,
+                                         velocidadBrillo * Time.deltaTime);
+
+        Aplicar(estadoActual);
     }
-
-    brilloActual = Mathf.MoveTowards(
-        brilloActual,
-        brilloObjetivo,
-        velocidadBrillo * Time.deltaTime
-    );
-
-    Aplicar(estadoActual);
-}
-    
 }
