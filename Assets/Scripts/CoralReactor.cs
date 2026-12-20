@@ -19,8 +19,15 @@ public class CoralReactor : ReactorEstado
     public float velocidadBrillo = 2f;
     public float distanciaBrillo = 3f;
 
+    [Header("Tamaño del coral")]
+    public float escalaDistopia = 0.5f;
+    public float escalaUtopia = 3.5f;
+    public float velocidadEscala = 1.5f;    
+
     Renderer[] renderers;
     MaterialPropertyBlock propiedades;
+
+    Vector3[] escalasOriginales;
 
     static readonly int ColorId = Shader.PropertyToID("_BaseColor");
     static readonly int EmissionId = Shader.PropertyToID("_EmissionColor");
@@ -28,16 +35,26 @@ public class CoralReactor : ReactorEstado
     float brilloActual;
 
     protected override void Start()
+{
+    base.Start();
+
+    renderers = corales;
+    propiedades = new MaterialPropertyBlock();
+
+    if (renderers == null) return;
+
+    escalasOriginales = new Vector3[renderers.Length];
+
+    for (int i = 0; i < renderers.Length; i++)
     {
-        base.Start();
-
-        renderers = corales;
-        propiedades = new MaterialPropertyBlock();
-
-        if (renderers == null) return;
-
-        Aplicar(estadoActual);
+        if (renderers[i] != null)
+        {
+            escalasOriginales[i] = renderers[i].transform.localScale;
+        }
     }
+
+    Aplicar(estadoActual);
+}
 
     protected override void Aplicar(float valor)
     {
@@ -60,16 +77,55 @@ public class CoralReactor : ReactorEstado
             r.SetPropertyBlock(propiedades);
         }
     }
-protected virtual void Update()
+void Update()
 {
+    // Actualizamos el estado del mundo suavemente.
+    if (!Mathf.Approximately(estadoActual, estadoObjetivo))
+    {
+        estadoActual = Mathf.MoveTowards(
+            estadoActual,
+            estadoObjetivo,
+            velocidadCambio * Time.deltaTime
+        );
 
-    if (renderers == null) return;
+        Aplicar(estadoActual);
+    }
 
+    if (renderers == null || escalasOriginales == null) return;
+
+    float t = Normalizar(estadoActual);
+
+    // CAMBIO DE TAMAÑO
+    float escala;
+
+    if (t <= 0.5f)
+    {
+        escala = Mathf.Lerp(escalaDistopia, 1f, t * 2f);
+    }
+    else
+    {
+        escala = Mathf.Lerp(1f, escalaUtopia, (t - 0.5f) * 2f);
+    }
+
+    for (int i = 0; i < renderers.Length; i++)
+    {
+        if (renderers[i] == null) continue;
+
+        Vector3 escalaObjetivo = escalasOriginales[i] * escala;
+
+        renderers[i].transform.localScale = Vector3.Lerp(
+            renderers[i].transform.localScale,
+            escalaObjetivo,
+            velocidadEscala * Time.deltaTime
+        );
+    }
+
+    // BRILLO AL ACERCARSE
     GameObject jugador = GameObject.FindGameObjectWithTag("Player");
 
     float brilloObjetivo = 0f;
 
-    if (jugador != null && Normalizar(estadoActual) > 0.5f)
+    if (jugador != null && t > 0.5f)
     {
         foreach (Renderer r in renderers)
         {
