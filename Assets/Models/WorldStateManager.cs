@@ -13,6 +13,12 @@ public class WorldStateManager : MonoBehaviour
     public InputActionReference stateDownAction;       // Debug/StateDown (tecla 1)
     public InputActionReference stateUpAction;         // Debug/StateUp (tecla 2)
 
+    [Header("Degradación pasiva")]
+    public bool degradacionPasiva = true;        
+    public float cantidadDegradacion = -0.01f;
+    public float intervaloDegradacion = 5f;
+    float temporizadorDegradacion;
+
     public event Action<float> OnWorldStateChanged;    // otros scripts se suscriben aquí, todos los scripts suscritos reciben ese valor 
 
     void Awake()
@@ -35,6 +41,16 @@ public class WorldStateManager : MonoBehaviour
 
     void Update()
     {
+        if (degradacionPasiva)
+        {
+            temporizadorDegradacion += Time.deltaTime;
+            if (temporizadorDegradacion >= intervaloDegradacion)
+            {
+                temporizadorDegradacion = 0f;
+                AddModifier(cantidadDegradacion);
+            }
+        }
+
         if (stateDownAction != null && stateDownAction.action.WasPressedThisFrame()) AddModifier(-0.1f);
         if (stateUpAction != null && stateUpAction.action.WasPressedThisFrame()) AddModifier(0.1f);
     }
