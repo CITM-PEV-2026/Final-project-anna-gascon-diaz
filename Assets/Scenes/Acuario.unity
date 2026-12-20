@@ -2390,8 +2390,8 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::CamaraFollow
   player: {fileID: 197015011}
-  distancia: 8
-  altura: 1.5
+  distancia: 5
+  altura: 0.5
   sensibilidad: 0.15
 --- !u!1 &332247071
 GameObject:
@@ -10459,10 +10459,15 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::AguaReactor
   velocidadCambio: 0.3
-  colorTurbio: {r: 0.25, g: 0.3, b: 0.12, a: 0.9}
-  colorLimpio: {r: 0.41, g: 0.74, b: 0.78, a: 0.45}
-  emisionTurbia: {r: 0, g: 0, b: 0, a: 1}
-  emisionLimpia: {r: 0, g: 0.25, b: 0.35, a: 1}
+  materialAgua: {fileID: 2100000, guid: 894f3c8d975065f40879ef3b1debfd6a, type: 2}
+  colorDistopia: {r: 0.25, g: 0.3, b: 0.12, a: 1}
+  colorUtopia: {r: 0.1, g: 0.85, b: 1, a: 1}
+  turbidezDistopia: 0.95
+  turbidezUtopia: 0.1
+  ondasDistopia: 0.15
+  ondasUtopia: 1
+  emisionDistopia: 0.02
+  emisionUtopia: 0.5
 --- !u!1001 &1700680292
 PrefabInstance:
   m_ObjectHideFlags: 0
