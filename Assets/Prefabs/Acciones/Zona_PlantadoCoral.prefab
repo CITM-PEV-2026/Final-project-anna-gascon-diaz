@@ -45,6 +45,7 @@ GameObject:
   - component: {fileID: 2793006453411813194}
   - component: {fileID: 7723384672033833495}
   - component: {fileID: 5814315198022980550}
+  - component: {fileID: 546987775679306488}
   m_Layer: 0
   m_Name: Zona_PlantadoCoral
   m_TagString: Untagged
@@ -198,6 +199,26 @@ MonoBehaviour:
   - {fileID: 1862106785402127129, guid: 22e667fcc2a824f5b8190cfba8805299, type: 3}
   puntoPlantado: {fileID: 4624108887074537631}
   alturaExtra: 0
+--- !u!114 &546987775679306488
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8224000266808931715}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 6a50896153ebb4331b89c2cf31ba4515, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::CoralReactor
+  velocidadCambio: 0.3
+  corales: []
+  colorDistopia: {r: 0.3, g: 0.32, b: 0.3, a: 1}
+  colorUtopia: {r: 1, g: 0.35, b: 0.65, a: 1}
+  colorBrillo: {r: 0.2, g: 1, b: 0.7, a: 1}
+  emisionDistopia: 0
+  emisionUtopia: 2
+  velocidadBrillo: 2
 --- !u!1001 &7388471063441211609
 PrefabInstance:
   m_ObjectHideFlags: 0
