@@ -10780,29 +10780,19 @@ MonoBehaviour:
   m_GameObject: {fileID: 919132147492799939}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: cde3f4205e2fa5d41b570d5f36206284, type: 3}
+  m_Script: {fileID: 11500000, guid: 7eaf244136675443a98af5346c248a02, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::MovimientoPez
-  moveAction: {fileID: -4048588494762134591, guid: 3081487a6279d494a86864be29d00ea2, type: 3}
+  moveAction: {fileID: -1680190386980627800, guid: 052faaac586de48259a63d0c4782560b, type: 3}
   runAction: {fileID: -6774028402100308919, guid: 3081487a6279d494a86864be29d00ea2, type: 3}
-  jumpAction: {fileID: 6617273693785696132, guid: 3081487a6279d494a86864be29d00ea2, type: 3}
+  jumpAction: {fileID: -2099379676528639254, guid: 052faaac586de48259a63d0c4782560b, type: 3}
   velocidad: 4
+  velocidadGiro: 120
   velocidadCarrera: 7
   fuerzaSalto: 5
   gravedad: -9.8
-  cameraPivot: {fileID: 902989078}
-  sensibilidadRaton: 0.15
-  anguloMinimo: -60
-  anguloMaximo: 60
-  alturaCamara: 1.5
-  distanciaCamara: 3
-  distanciaMinima: 0.3
-  radioCamara: 0.2
-  velocidadCamara: 10
-  capasCamara:
-    serializedVersion: 2
-    m_Bits: 55
-  animator: {fileID: 5866666020357195011}
+  modeloVisual: {fileID: 0}
+  velocidadGiroModelo: 540
 --- !u!1001 &1695823934
 PrefabInstance:
   m_ObjectHideFlags: 0
