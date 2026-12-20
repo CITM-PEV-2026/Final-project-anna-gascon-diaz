@@ -21,7 +21,7 @@ public class CoralReactor : ReactorEstado
 
     [Header("Tamaño del coral")]
     public float escalaDistopia = 0.5f;
-    public float escalaUtopia = 3.5f;
+    public float escalaUtopia = 3;
     public float velocidadEscala = 1.5f;    
 
     Renderer[] renderers;
