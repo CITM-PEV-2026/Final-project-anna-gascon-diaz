@@ -1,44 +1,60 @@
-using System.Collections.Generic;
 using UnityEngine;
 
-// El agua pasa de turbia y verdosa (distopía) a limpia y azulada (utopía).
 public class AguaReactor : ReactorEstado
 {
-    [Header("Colores")]
-    public Color colorTurbio = new Color(0.20f, 0.18f, 0.05f, 0.95f);   // marrón verdoso, casi opaco
-    public Color colorLimpio = new Color(0.10f, 0.80f, 1.00f, 0.35f);   // azul brillante, transparente
+    public Material materialAgua;   // MAT_Agua (con el shader SG_Agua)
 
-    [Header("Brillo propio (se ve aunque haya poca luz)")]
-    public Color emisionTurbia = Color.black;
-    public Color emisionLimpia = new Color(0.00f, 0.25f, 0.35f);
+    [Header("Color")]
+    public Color colorDistopia = new Color(0.25f, 0.3f, 0.12f);
+    public Color colorUtopia = new Color(0.1f, 0.85f, 1f);
 
-    readonly List<Material> materiales = new List<Material>();
+    [Header("Turbidez (0 limpia, 1 turbia)")]
+    public float turbidezDistopia = 0.95f;
+    public float turbidezUtopia = 0.1f;
 
-    protected override void Start()
+    [Header("Fuerza de las ondas")]
+    public float ondasDistopia = 0.15f;
+    public float ondasUtopia = 1f;
+
+    [Header("Emisión")]
+    public float emisionDistopia = 0.05f;
+    public float emisionUtopia = 1f;
+
+    static readonly int ColorId = Shader.PropertyToID("_ColorAgua");
+    static readonly int TurbidezId = Shader.PropertyToID("_Turbidez");
+    static readonly int NormalId = Shader.PropertyToID("_FuerzaNormal");
+    static readonly int EmisionId = Shader.PropertyToID("_Emission");
+
+    Color colorOriginal;
+    float turbidezOriginal, normalOriginal, emisionOriginal;
+
+    void Awake()
     {
-        foreach (var r in FindObjectsByType<Renderer>(FindObjectsSortMode.None))
-        {
-            if (r.sharedMaterial != null && r.sharedMaterial.name == "MAT_Agua")
-            {
-                Material m = r.material;       // copia propia: no modifica el asset
-                m.EnableKeyword("_EMISSION");
-                materiales.Add(m);
-            }
-        }
+        if (materialAgua == null) return;
+        colorOriginal = materialAgua.GetColor(ColorId);
+        turbidezOriginal = materialAgua.GetFloat(TurbidezId);
+        normalOriginal = materialAgua.GetFloat(NormalId);
+        emisionOriginal = materialAgua.GetFloat(EmisionId);
+    }
 
-        base.Start();
+    // Deja el material como estaba al parar el juego (para no ensuciar Git)
+    void OnDisable()
+    {
+        if (materialAgua == null) return;
+        materialAgua.SetColor(ColorId, colorOriginal);
+        materialAgua.SetFloat(TurbidezId, turbidezOriginal);
+        materialAgua.SetFloat(NormalId, normalOriginal);
+        materialAgua.SetFloat(EmisionId, emisionOriginal);
     }
 
     protected override void Aplicar(float valor)
     {
-        float t = Normalizar(valor);
-        Color color = Color.Lerp(colorTurbio, colorLimpio, t);
-        Color emision = Color.Lerp(emisionTurbia, emisionLimpia, t);
+        if (materialAgua == null) return;
+        float t = Normalizar(valor);   // 0 distopía, 1 utopía
 
-        foreach (var m in materiales)
-        {
-            m.SetColor("_BaseColor", color);
-            m.SetColor("_EmissionColor", emision);
-        }
+        materialAgua.SetColor(ColorId, Color.Lerp(colorDistopia, colorUtopia, t));
+        materialAgua.SetFloat(TurbidezId, Mathf.Lerp(turbidezDistopia, turbidezUtopia, t));
+        materialAgua.SetFloat(NormalId, Mathf.Lerp(ondasDistopia, ondasUtopia, t));
+        materialAgua.SetFloat(EmisionId, Mathf.Lerp(emisionDistopia, emisionUtopia, t));
     }
 }
