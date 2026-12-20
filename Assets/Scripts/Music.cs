@@ -10,6 +10,9 @@ public class Music : MonoBehaviour
     [Header("Transicion")]
     public float velocidadCambio = 0.3f;
 
+    [Header("Volumen")]
+    [Range(0f, 1f)] public float volumenGeneral = 0.35f;
+
     float mezclaActual = 0f;
     float mezclaObjetivo = 0f;
 
@@ -80,9 +83,9 @@ public class Music : MonoBehaviour
             volumenUtopia = (t - 0.5f) * 2f;
         }
 
-        musicaDistopia.volume = volumenDistopia;
-        musicaTransicion.volume = volumenTransicion;
-        musicaUtopia.volume = volumenUtopia;
+        musicaDistopia.volume = volumenDistopia * volumenGeneral;
+        musicaTransicion.volume = volumenTransicion * volumenGeneral;
+        musicaUtopia.volume = volumenUtopia * volumenGeneral;
     }
 
     void OnDestroy()
@@ -94,4 +97,3 @@ public class Music : MonoBehaviour
         }
     }
 }
-
