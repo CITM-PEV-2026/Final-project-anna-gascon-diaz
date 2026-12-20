@@ -86,6 +86,8 @@ MonoBehaviour:
           m_StringArgument: 
           m_BoolArgument: 0
         m_CallState: 2
+  completaAccionAlarma: 1
+  tipoAccionAlarma: 0
 --- !u!1001 &6232022871921059243
 PrefabInstance:
   m_ObjectHideFlags: 0

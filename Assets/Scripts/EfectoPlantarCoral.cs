@@ -1,3 +1,4 @@
+using System.Collections;
 using UnityEngine;
 
 public class EfectoPlantarCoral : MonoBehaviour
@@ -9,7 +10,20 @@ public class EfectoPlantarCoral : MonoBehaviour
     [Tooltip("Sube el coral para que su base apoye sobre la roca y no se hunda")]
     public float alturaExtra = 0.5f;
 
+    [Header("Duración del coral (en segundos)")]
+    [Tooltip("Tiempo que el coral permanece plantado antes de desaparecer")]
+    public float duracionVida = 90f; // 1 minuto y medio
+
     private bool yaPlantado = false;
+    private GameObject coralActual;
+    private Interactuable interactuable;
+    private Collider[] collidersZona;
+
+    private void Awake()
+    {
+        interactuable = GetComponent<Interactuable>();
+        collidersZona = GetComponents<Collider>();
+    }
 
     public void Plantar()
     {
@@ -20,11 +34,48 @@ public class EfectoPlantarCoral : MonoBehaviour
 
         Transform origen = puntoPlantado != null ? puntoPlantado : transform;
 
-        // Sumamos alturaExtra en Y para compensar que el pivote del 3D está en el centro
         Vector3 posicionFinal = origen.position + Vector3.up * alturaExtra;
         Quaternion rotacionAleatoria = Quaternion.Euler(0f, Random.Range(0f, 360f), 0f);
 
-        Instantiate(coralElegido, posicionFinal, rotacionAleatoria);
+        coralActual = Instantiate(coralElegido, posicionFinal, rotacionAleatoria);
         yaPlantado = true;
+
+        // Desactiva el Interactuable y los Colliders:
+        // oculta el cartel de la E y bloquea el +0,20 hasta que el coral desaparezca
+        CambiarEstadoZona(false);
+
+        StartCoroutine(CicloDeVidaCoral());
+    }
+
+    private IEnumerator CicloDeVidaCoral()
+    {
+        yield return new WaitForSeconds(duracionVida);
+
+        if (coralActual != null)
+        {
+            Destroy(coralActual);
+        }
+
+        coralActual = null;
+        yaPlantado = false;
+
+        // Reactiva el Interactuable y los Colliders para poder volver a plantar
+        CambiarEstadoZona(true);
+    }
+
+    private void CambiarEstadoZona(bool activo)
+    {
+        if (interactuable != null)
+        {
+            interactuable.enabled = activo;
+        }
+
+        if (collidersZona != null)
+        {
+            foreach (Collider col in collidersZona)
+            {
+                if (col != null) col.enabled = activo;
+            }
+        }
     }
 }
