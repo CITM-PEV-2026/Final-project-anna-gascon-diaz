@@ -45628,7 +45628,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: b52cfc0fa1240ed4ebd5043fe8a49ef3, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ManadaPeces
-  jugador: {fileID: 0}
+  jugador: {fileID: 197015011}
   puntosRecorrido:
   - {fileID: 1594592185}
   - {fileID: 1189700013}
