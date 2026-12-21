@@ -150,7 +150,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Interactuable
   interactAction: {fileID: -6505854117034857441, guid: 3081487a6279d494a86864be29d00ea2, type: 3}
-  nombreAccion: "Recoger residuos pl\xE1sticos"
+  nombreAccion: Collect plastic waste
   valor: 0.15
   tiempoEspera: 0
   alInteractuar:
@@ -168,6 +168,8 @@ MonoBehaviour:
           m_StringArgument: 
           m_BoolArgument: 0
         m_CallState: 2
+  completaAccionAlarma: 0
+  tipoAccionAlarma: 0
 --- !u!114 &3620058164736455687
 MonoBehaviour:
   m_ObjectHideFlags: 0
