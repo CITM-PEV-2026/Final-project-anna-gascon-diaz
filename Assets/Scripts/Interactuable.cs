@@ -12,6 +12,9 @@ public class Interactuable : MonoBehaviour
     public float valor = 0.2f;          // positivo = utopía, negativo = distopía
     public float tiempoEspera = 5f;     // segundos antes de poder repetirla
 
+    [Header("Requisitos (opcional)")]
+    public bool requiereBolsaEnMano = false;
+
     [Header("Efecto local (se conecta desde el inspector)")]
     public UnityEvent alInteractuar;
 
@@ -79,6 +82,17 @@ public class Interactuable : MonoBehaviour
         {
             Debug.Log(nombreAccion + ": todavía no se puede repetir");
             return;
+        }
+
+        // Comprobación: si exige bolsa y no la lleva, se corta todo aquí
+        if (requiereBolsaEnMano)
+        {
+            InventarioBasura inv = FindFirstObjectByType<InventarioBasura>();
+            if (inv == null || !inv.LlevaBolsa)
+            {
+                Debug.Log(nombreAccion + ": necesitas una bolsa de basura en la mano.");
+                return;
+            }
         }
 
         ultimoUso = Time.time;
