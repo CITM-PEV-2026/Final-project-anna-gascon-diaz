@@ -8626,6 +8626,9 @@ MonoBehaviour:
     distopico: 1
     neutral: 0
     utopico: 0
+  rango: 0.7
+  velocidadEstado: 0.15
+  histeresis: 0.03
 --- !u!1 &197015006
 GameObject:
   m_ObjectHideFlags: 0
@@ -39944,9 +39947,9 @@ AudioSource:
   Spatialize: 0
   SpatializePostEffects: 0
   Priority: 208
-  DopplerLevel: 1
-  MinDistance: 2
-  MaxDistance: 15
+  DopplerLevel: 0
+  MinDistance: 8
+  MaxDistance: 40
   Pan2D: 0
   rolloffMode: 1
   BypassEffects: 0
@@ -73904,6 +73907,7 @@ MonoBehaviour:
   musicaTransicion: {fileID: 1470392214}
   musicaUtopia: {fileID: 1470392213}
   velocidadCambio: 0.3
+  volumenGeneral: 0.08
 --- !u!82 &1470392212
 AudioSource:
   m_ObjectHideFlags: 0

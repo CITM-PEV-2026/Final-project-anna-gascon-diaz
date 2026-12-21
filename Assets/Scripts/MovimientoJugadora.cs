@@ -15,6 +15,7 @@ public class MovimientoJugadora : MonoBehaviour
     public float fuerzaSalto = 5f;            // Velocidad vertical inicial al saltar
     public float gravedad = -9.8f;            // Gravedad que hace que el personaje vuelva al suelo
     public float multiplicadorVelocidad = 1f;   // lo controla PersonajeReactor según el estado
+    public float estadoMinimoParaCorrer = -0.3f; // por debajo de este estado no puede correr
 
     [Header("Orientación del modelo")]
     public Transform modeloVisual;            // Arrastra aquí Pez_Visual
@@ -46,7 +47,12 @@ public class MovimientoJugadora : MonoBehaviour
 
         // Velocidad normal; si se mantiene la acción Run (Shift), velocidad de carrera
         float velocidadActual = velocidad * multiplicadorVelocidad;
-        if (runAction != null && runAction.action.IsPressed())
+
+        // En distopía no puede correr: solo caminar
+        bool puedeCorrer = WorldStateManager.Instance == null
+                           || WorldStateManager.Instance.worldState > estadoMinimoParaCorrer;
+
+        if (puedeCorrer && runAction != null && runAction.action.IsPressed())
             velocidadActual = velocidadCarrera * multiplicadorVelocidad;
 
         if (cc.isGrounded)
