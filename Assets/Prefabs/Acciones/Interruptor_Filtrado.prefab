@@ -127,7 +127,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Interactuable
   interactAction: {fileID: -6505854117034857441, guid: 3081487a6279d494a86864be29d00ea2, type: 3}
-  nombreAccion: Apagar filtrado principal
+  nombreAccion: Turn off main filtration
   valor: -0.2
   tiempoEspera: 5
   alInteractuar:
@@ -145,6 +145,8 @@ MonoBehaviour:
           m_StringArgument: 
           m_BoolArgument: 0
         m_CallState: 2
+  completaAccionAlarma: 0
+  tipoAccionAlarma: 0
 --- !u!1001 &170604824009213857
 PrefabInstance:
   m_ObjectHideFlags: 0

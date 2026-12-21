@@ -127,7 +127,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Interactuable
   interactAction: {fileID: -6505854117034857441, guid: 3081487a6279d494a86864be29d00ea2, type: 3}
-  nombreAccion: "Abrir v\xE1lvulas de oxigenaci\xF3n"
+  nombreAccion: Open oxygen valve
   valor: 0.2
   tiempoEspera: 5
   alInteractuar:
