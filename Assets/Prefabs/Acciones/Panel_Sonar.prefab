@@ -130,9 +130,10 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Interactuable
   interactAction: {fileID: -6505854117034857441, guid: 3081487a6279d494a86864be29d00ea2, type: 3}
-  nombreAccion: Apagar filtrado principal
+  nombreAccion: Desactivate sonar
   valor: -0.15
   tiempoEspera: 5
+  requiereBolsaEnMano: 0
   alInteractuar:
     m_PersistentCalls:
       m_Calls:
