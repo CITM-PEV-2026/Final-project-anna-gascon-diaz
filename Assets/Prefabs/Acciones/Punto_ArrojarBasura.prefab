@@ -14,7 +14,9 @@ GameObject:
   - component: {fileID: 3603519213356002918}
   - component: {fileID: 3035114559792508167}
   - component: {fileID: 2703038608088307586}
-  - component: {fileID: 3216193775174943732}
+  - component: {fileID: 6653639680930023150}
+  - component: {fileID: 2307342214180234669}
+  - component: {fileID: 5069620756462594856}
   m_Layer: 0
   m_Name: Punto_ArrojarBasura
   m_TagString: Untagged
@@ -111,12 +113,12 @@ BoxCollider:
     serializedVersion: 2
     m_Bits: 0
   m_LayerOverridePriority: 0
-  m_IsTrigger: 1
+  m_IsTrigger: 0
   m_ProvidesContacts: 0
   m_Enabled: 1
   serializedVersion: 3
-  m_Size: {x: 3.5614834, y: 3.1856775, z: 2.7502995}
-  m_Center: {x: -9.681877, y: 1.1989176, z: 3.2884417}
+  m_Size: {x: 3.5614834, y: 2.5802786, z: 2.224467}
+  m_Center: {x: -9.681877, y: 1.1564521, z: 3.3094916}
 --- !u!135 &3035114559792508167
 SphereCollider:
   m_ObjectHideFlags: 0
@@ -151,15 +153,16 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Interactuable
   interactAction: {fileID: -6505854117034857441, guid: 3081487a6279d494a86864be29d00ea2, type: 3}
-  nombreAccion: Dump waste into the tank
-  valor: -0.2
-  tiempoEspera: 3
+  nombreAccion: Throw a trash bag into the dumpster
+  valor: 0.1
+  tiempoEspera: 0
+  requiereBolsaEnMano: 1
   alInteractuar:
     m_PersistentCalls:
       m_Calls:
-      - m_Target: {fileID: 3216193775174943732}
-        m_TargetAssemblyTypeName: EfectoArrojarBasura, Assembly-CSharp
-        m_MethodName: Arrojar
+      - m_Target: {fileID: 2307342214180234669}
+        m_TargetAssemblyTypeName: ContenedorBasura, Assembly-CSharp
+        m_MethodName: TirarBolsa
         m_Mode: 1
         m_Arguments:
           m_ObjectArgument: {fileID: 0}
@@ -171,7 +174,104 @@ MonoBehaviour:
         m_CallState: 2
   completaAccionAlarma: 0
   tipoAccionAlarma: 0
---- !u!114 &3216193775174943732
+--- !u!82 &6653639680930023150
+AudioSource:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3477455924927514544}
+  m_Enabled: 1
+  serializedVersion: 4
+  OutputAudioMixerGroup: {fileID: 0}
+  m_audioClip: {fileID: 0}
+  m_Resource: {fileID: 0}
+  m_PlayOnAwake: 0
+  m_Volume: 1
+  m_Pitch: 1
+  Loop: 0
+  Mute: 0
+  Spatialize: 0
+  SpatializePostEffects: 0
+  Priority: 128
+  DopplerLevel: 1
+  MinDistance: 1
+  MaxDistance: 500
+  Pan2D: 0
+  rolloffMode: 0
+  BypassEffects: 0
+  BypassListenerEffects: 0
+  BypassReverbZones: 0
+  rolloffCustomCurve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 1
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    - serializedVersion: 3
+      time: 1
+      value: 0
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
+  panLevelCustomCurve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 0
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
+  spreadCustomCurve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 0
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
+  reverbZoneMixCustomCurve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 1
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
+--- !u!114 &2307342214180234669
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -180,15 +280,30 @@ MonoBehaviour:
   m_GameObject: {fileID: 3477455924927514544}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 24047553d3ed0a84dbdbcb5657754190, type: 3}
+  m_Script: {fileID: 11500000, guid: bb3e664b1dcd8914ba259503468b3c40, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::EfectoArrojarBasura
-  prefabBasura: {fileID: 1262916199260301233, guid: acc415d9e5ee3e64e9504d4350c978de, type: 3}
-  puntoLanzamiento: {fileID: 1396808035000118202}
-  distancia: 2
-  alturaArco: 1
-  duracionVuelo: 0.4
-  radioDispersion: 1.2
+  m_EditorClassIdentifier: Assembly-CSharp::ContenedorBasura
+  audioSource: {fileID: 6653639680930023150}
+  sonidoArrojar: {fileID: 8300000, guid: 157554cd55d77e744af8579e4ccf1327, type: 3}
+  alTirarBolsaConExito:
+    m_PersistentCalls:
+      m_Calls: []
+--- !u!114 &5069620756462594856
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3477455924927514544}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 03b2c1b61d8b0a14cb8087879ed35141, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::TapaContenedorAnimada
+  tapa: {fileID: 2629853136431936267}
+  rotacionAbierta: {x: -35, y: 0, z: 0}
+  velocidad: 5
+  soloConBolsa: 1
 --- !u!1 &8603050344861453532
 GameObject:
   m_ObjectHideFlags: 0
@@ -228,6 +343,14 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 3212599475181338184}
     m_Modifications:
+    - target: {fileID: 3359383921256910734, guid: ea7d059fff7a0439fb51aae391f70242, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: -1.42
+      objectReference: {fileID: 0}
+    - target: {fileID: 3359383921256910734, guid: ea7d059fff7a0439fb51aae391f70242, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 0.77
+      objectReference: {fileID: 0}
     - target: {fileID: 4547594039609877256, guid: ea7d059fff7a0439fb51aae391f70242, type: 3}
       propertyPath: 'm_Materials.Array.data[0]'
       value: 
@@ -285,6 +408,11 @@ PrefabInstance:
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: ea7d059fff7a0439fb51aae391f70242, type: 3}
+--- !u!4 &2629853136431936267 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 2026039655160987907, guid: ea7d059fff7a0439fb51aae391f70242, type: 3}
+  m_PrefabInstance: {fileID: 4063070580679717384}
+  m_PrefabAsset: {fileID: 0}
 --- !u!4 &8953414977373321652 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 4909493512744897468, guid: ea7d059fff7a0439fb51aae391f70242, type: 3}

@@ -3,7 +3,17 @@ guid: 8b5dc173a6d1a49cfad8f39ea775f08a
 ModelImporter:
   serializedVersion: 24200
   internalIDToNameTable: []
-  externalObjects: {}
+  externalObjects:
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: trashbagMat
+    second: {fileID: 2100000, guid: fab89514a6fc0d9418e24e517bb1aa2f, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: trashbag_tideMat
+    second: {fileID: 2100000, guid: 6a0ab209de7312644b859122239a7ef7, type: 2}
   materials:
     materialImportMode: 2
     materialName: 0

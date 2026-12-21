@@ -14,6 +14,11 @@ public class EfectoPlantarCoral : MonoBehaviour
     [Tooltip("Tiempo que el coral permanece plantado antes de desaparecer")]
     public float duracionVida = 90f; // 1 minuto y medio
 
+    [Header("Sonido")]
+    public AudioSource audioSource;
+    public AudioClip sonidoPlantar;
+    [Range(0f, 1f)] public float volumen = 1f;
+
     private bool yaPlantado = false;
     private GameObject coralActual;
     private Interactuable interactuable;
@@ -29,6 +34,11 @@ public class EfectoPlantarCoral : MonoBehaviour
     {
         if (yaPlantado || prefabsCorales == null || prefabsCorales.Length == 0) return;
 
+        if (audioSource != null && sonidoPlantar != null)
+        {
+            audioSource.PlayOneShot(sonidoPlantar, volumen);
+        }
+
         int indiceAleatorio = Random.Range(0, prefabsCorales.Length);
         GameObject coralElegido = prefabsCorales[indiceAleatorio];
 
@@ -40,10 +50,7 @@ public class EfectoPlantarCoral : MonoBehaviour
         coralActual = Instantiate(coralElegido, posicionFinal, rotacionAleatoria);
         yaPlantado = true;
 
-        // Desactiva el Interactuable y los Colliders:
-        // oculta el cartel de la E y bloquea el +0,20 hasta que el coral desaparezca
         CambiarEstadoZona(false);
-
         StartCoroutine(CicloDeVidaCoral());
     }
 
@@ -59,7 +66,6 @@ public class EfectoPlantarCoral : MonoBehaviour
         coralActual = null;
         yaPlantado = false;
 
-        // Reactiva el Interactuable y los Colliders para poder volver a plantar
         CambiarEstadoZona(true);
     }
 

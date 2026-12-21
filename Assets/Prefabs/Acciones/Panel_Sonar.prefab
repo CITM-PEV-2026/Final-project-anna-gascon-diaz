@@ -13,6 +13,9 @@ GameObject:
   - component: {fileID: 6071756718157952399}
   - component: {fileID: 8756445159071860410}
   - component: {fileID: 7270494747487607108}
+  - component: {fileID: 5144545858144879865}
+  - component: {fileID: 451705934054188186}
+  - component: {fileID: 124435525922600552}
   m_Layer: 0
   m_Name: Panel_Sonar
   m_TagString: Untagged
@@ -127,15 +130,15 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Interactuable
   interactAction: {fileID: -6505854117034857441, guid: 3081487a6279d494a86864be29d00ea2, type: 3}
-  nombreAccion: Turn off main filtration system
+  nombreAccion: Apagar filtrado principal
   valor: -0.15
   tiempoEspera: 5
   alInteractuar:
     m_PersistentCalls:
       m_Calls:
-      - m_Target: {fileID: 0}
-        m_TargetAssemblyTypeName: EfectoBoton, Assembly-CSharp
-        m_MethodName: Pulsar
+      - m_Target: {fileID: 5144545858144879865}
+        m_TargetAssemblyTypeName: AnimacionPanelSonar, Assembly-CSharp
+        m_MethodName: ActivarSonar
         m_Mode: 1
         m_Arguments:
           m_ObjectArgument: {fileID: 0}
@@ -147,6 +150,156 @@ MonoBehaviour:
         m_CallState: 2
   completaAccionAlarma: 0
   tipoAccionAlarma: 0
+--- !u!114 &5144545858144879865
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 201171389300320110}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a3255f0de3315034abf82b8d063064c4, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::AnimacionPanelSonar
+  lucesColores:
+  - {fileID: 4583917993199097692}
+  - {fileID: 6928620944662175332}
+  - {fileID: 3289101485799995281}
+  - {fileID: 1645077401189595629}
+  botonesGrises:
+  - {fileID: 1689668380925158419}
+  - {fileID: 7295847636017850766}
+  - {fileID: 426372049524815334}
+  - {fileID: 3683072050029452793}
+  duracionEfecto: 3
+  intervaloParpadeo: 0.15
+  intensidadEmision: 3
+  distanciaHundimiento: 0.015
+  duracionHundimiento: 0.25
+  colorBrilloBotones: {r: 0.2, g: 0.9, b: 1, a: 1}
+  intensidadBrilloBotones: 2.5
+  audioSource: {fileID: 451705934054188186}
+  sonidoSonar: {fileID: 8300000, guid: 43c66d83637ccdc489d80035cda041dd, type: 3}
+  volumen: 0.4
+--- !u!82 &451705934054188186
+AudioSource:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 201171389300320110}
+  m_Enabled: 1
+  serializedVersion: 4
+  OutputAudioMixerGroup: {fileID: 0}
+  m_audioClip: {fileID: 0}
+  m_Resource: {fileID: 0}
+  m_PlayOnAwake: 0
+  m_Volume: 1
+  m_Pitch: 1
+  Loop: 0
+  Mute: 0
+  Spatialize: 0
+  SpatializePostEffects: 0
+  Priority: 128
+  DopplerLevel: 1
+  MinDistance: 1
+  MaxDistance: 500
+  Pan2D: 0
+  rolloffMode: 0
+  BypassEffects: 0
+  BypassListenerEffects: 0
+  BypassReverbZones: 0
+  rolloffCustomCurve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 1
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    - serializedVersion: 3
+      time: 1
+      value: 0
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
+  panLevelCustomCurve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 0
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
+  spreadCustomCurve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 0
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
+  reverbZoneMixCustomCurve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 1
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
+--- !u!65 &124435525922600552
+BoxCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 201171389300320110}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 0
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Size: {x: 1.7378374, y: 2.3959818, z: 2.7637143}
+  m_Center: {x: 0.17080253, y: 1.9157143, z: 0.33207345}
 --- !u!1001 &5424689082616249890
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -195,17 +348,89 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: -8380157826906577798, guid: 1a941b4768df746188ad335a84bc4d86, type: 3}
+      propertyPath: m_Name
+      value: boton_gris4
+      objectReference: {fileID: 0}
+    - target: {fileID: -7640558969779515294, guid: 1a941b4768df746188ad335a84bc4d86, type: 3}
+      propertyPath: m_Name
+      value: rojo
+      objectReference: {fileID: 0}
+    - target: {fileID: -7146521406498821007, guid: 1a941b4768df746188ad335a84bc4d86, type: 3}
+      propertyPath: m_Name
+      value: amarillo
+      objectReference: {fileID: 0}
+    - target: {fileID: -6733177361254619370, guid: 1a941b4768df746188ad335a84bc4d86, type: 3}
+      propertyPath: m_Name
+      value: boton_gris2
+      objectReference: {fileID: 0}
+    - target: {fileID: -5568371526223589888, guid: 1a941b4768df746188ad335a84bc4d86, type: 3}
+      propertyPath: m_Name
+      value: boton_gris1
+      objectReference: {fileID: 0}
+    - target: {fileID: -1599826595754709761, guid: 1a941b4768df746188ad335a84bc4d86, type: 3}
+      propertyPath: m_Name
+      value: verde
+      objectReference: {fileID: 0}
+    - target: {fileID: -466329591000292508, guid: 1a941b4768df746188ad335a84bc4d86, type: 3}
+      propertyPath: m_Name
+      value: naranja
+      objectReference: {fileID: 0}
     - target: {fileID: 919132149155446097, guid: 1a941b4768df746188ad335a84bc4d86, type: 3}
       propertyPath: m_Name
       value: computer
+      objectReference: {fileID: 0}
+    - target: {fileID: 8700725330082129686, guid: 1a941b4768df746188ad335a84bc4d86, type: 3}
+      propertyPath: m_Name
+      value: boton_gris3
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 1a941b4768df746188ad335a84bc4d86, type: 3}
+--- !u!4 &426372049524815334 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 5666261585234168772, guid: 1a941b4768df746188ad335a84bc4d86, type: 3}
+  m_PrefabInstance: {fileID: 5424689082616249890}
+  m_PrefabAsset: {fileID: 0}
+--- !u!23 &1645077401189595629 stripped
+MeshRenderer:
+  m_CorrespondingSourceObject: {fileID: 6745302439343835087, guid: 1a941b4768df746188ad335a84bc4d86, type: 3}
+  m_PrefabInstance: {fileID: 5424689082616249890}
+  m_PrefabAsset: {fileID: 0}
+--- !u!4 &1689668380925158419 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: -2577548232221058511, guid: 1a941b4768df746188ad335a84bc4d86, type: 3}
+  m_PrefabInstance: {fileID: 5424689082616249890}
+  m_PrefabAsset: {fileID: 0}
+--- !u!23 &3289101485799995281 stripped
+MeshRenderer:
+  m_CorrespondingSourceObject: {fileID: -1806680513116206669, guid: 1a941b4768df746188ad335a84bc4d86, type: 3}
+  m_PrefabInstance: {fileID: 5424689082616249890}
+  m_PrefabAsset: {fileID: 0}
+--- !u!4 &3683072050029452793 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 8670761335428686811, guid: 1a941b4768df746188ad335a84bc4d86, type: 3}
+  m_PrefabInstance: {fileID: 5424689082616249890}
+  m_PrefabAsset: {fileID: 0}
+--- !u!23 &4583917993199097692 stripped
+MeshRenderer:
+  m_CorrespondingSourceObject: {fileID: -804731622281664130, guid: 1a941b4768df746188ad335a84bc4d86, type: 3}
+  m_PrefabInstance: {fileID: 5424689082616249890}
+  m_PrefabAsset: {fileID: 0}
 --- !u!4 &5531234564140865993 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: -8679921383154817045, guid: 1a941b4768df746188ad335a84bc4d86, type: 3}
+  m_PrefabInstance: {fileID: 5424689082616249890}
+  m_PrefabAsset: {fileID: 0}
+--- !u!23 &6928620944662175332 stripped
+MeshRenderer:
+  m_CorrespondingSourceObject: {fileID: -6093592463355912122, guid: 1a941b4768df746188ad335a84bc4d86, type: 3}
+  m_PrefabInstance: {fileID: 5424689082616249890}
+  m_PrefabAsset: {fileID: 0}
+--- !u!4 &7295847636017850766 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 3316992658331686828, guid: 1a941b4768df746188ad335a84bc4d86, type: 3}
   m_PrefabInstance: {fileID: 5424689082616249890}
   m_PrefabAsset: {fileID: 0}
