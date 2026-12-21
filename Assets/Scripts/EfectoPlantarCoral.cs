@@ -1,4 +1,3 @@
-
 using UnityEngine;
 
 public class EfectoPlantarCoral : MonoBehaviour
@@ -21,29 +20,11 @@ public class EfectoPlantarCoral : MonoBehaviour
 
         Transform origen = puntoPlantado != null ? puntoPlantado : transform;
 
+        // Sumamos alturaExtra en Y para compensar que el pivote del 3D está en el centro
         Vector3 posicionFinal = origen.position + Vector3.up * alturaExtra;
         Quaternion rotacionAleatoria = Quaternion.Euler(0f, Random.Range(0f, 360f), 0f);
 
-        // Creamos el coral
-        GameObject coralInstanciado = Instantiate(
-            coralElegido,
-            posicionFinal,
-            rotacionAleatoria
-        );
-
-        // Añadimos el reactor automáticamente
-        CoralReactor reactor = coralInstanciado.GetComponent<CoralReactor>();
-
-        if (reactor == null)
-        {
-            reactor = coralInstanciado.AddComponent<CoralReactor>();
-        }
-
-        // Asignamos todos los Renderer del modelo
-        reactor.corales = coralInstanciado.GetComponentsInChildren<Renderer>();
-
-        Debug.Log("Coral plantado con CoralReactor: " + coralInstanciado.name);
-
+        Instantiate(coralElegido, posicionFinal, rotacionAleatoria);
         yaPlantado = true;
     }
 }
