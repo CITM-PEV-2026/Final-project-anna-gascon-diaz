@@ -1,12 +1,12 @@
+using System.Collections.Generic;
 using UnityEngine;
 
 public class CoralReactor : ReactorEstado
 {
-
-public float estadoVisible;   // solo para depurar
-
     [Header("Corales")]
-    public Renderer[] corales;
+    public Renderer[] corales;                 // corales sueltos (uno a uno)
+    [Tooltip("Padres que contienen muchos corales: cada hijo directo cuenta como un coral")]
+    public Transform[] contenedores;
 
     [Header("Color")]
     public Color colorDistopia = new Color(0.25f, 0.28f, 0.27f);
@@ -21,81 +21,127 @@ public float estadoVisible;   // solo para depurar
     public float velocidadBrillo = 2f;
     public float distanciaBrillo = 3f;
 
-    Renderer[] renderers;
+    // Datos de cada coral (uno por coral, para que el brillo sea individual)
+    class Coral
+    {
+        public Renderer[] renderers;
+        public float brillo;
+    }
+
+    readonly List<Coral> lista = new List<Coral>();
     MaterialPropertyBlock propiedades;
-    GameObject jugador;
+    Transform jugador;
 
     static readonly int ColorId = Shader.PropertyToID("_BaseColor");
     static readonly int EmissionId = Shader.PropertyToID("_EmissionColor");
 
-    float brilloActual;
-
     protected override void Start()
     {
-        base.Start();
-
-        renderers = corales;
         propiedades = new MaterialPropertyBlock();
-        jugador = GameObject.FindGameObjectWithTag("Player");
+        ReunirCorales();   // antes de base.Start, que ya llama a Aplicar
+        base.Start();
+    }
 
-        if (renderers == null) return;
+    // Construye la lista de corales a partir de los sueltos y de los contenedores
+    void ReunirCorales()
+    {
+        lista.Clear();
 
-        Aplicar(estadoActual);
+        if (corales != null)
+        {
+            foreach (Renderer r in corales)
+                if (r != null) Anadir(new Renderer[] { r });
+        }
+
+        if (contenedores != null)
+        {
+            foreach (Transform padre in contenedores)
+            {
+                if (padre == null) continue;
+
+                foreach (Transform hijo in padre)
+                {
+                    Renderer[] rs = hijo.GetComponentsInChildren<Renderer>();
+                    if (rs.Length > 0) Anadir(rs);
+                }
+            }
+        }
+    }
+
+    void Anadir(Renderer[] rs)
+    {
+        Coral c = new Coral();
+        c.renderers = rs;
+        lista.Add(c);
     }
 
     protected override void Aplicar(float valor)
     {
-        if (renderers == null) return;
-
         float t = Normalizar(valor);
+
         Color color = Color.Lerp(colorDistopia, colorUtopia, t);
         float emision = Mathf.Lerp(emisionDistopia, emisionUtopia, t);
 
-        foreach (Renderer r in renderers)
+        foreach (Coral c in lista)
         {
-            if (r == null) continue;
-
-            r.GetPropertyBlock(propiedades);
-            propiedades.SetColor(ColorId, color);
-            propiedades.SetColor(EmissionId, colorBrillo * emision * brilloActual);
-            r.SetPropertyBlock(propiedades);
-        }
-    }
-
-    // Importante: este Update sustituye al de ReactorEstado, así que
-    // hay que repetir aquí el suavizado del estado.
-    protected virtual void Update()
-    {
-        estadoActual = Mathf.MoveTowards(estadoActual, estadoObjetivo,
-                                         velocidadCambio * Time.deltaTime);
-
-        estadoVisible = estadoActual;                                 
-
-        if (renderers == null) return;
-
-        if (jugador == null)
-            jugador = GameObject.FindGameObjectWithTag("Player");
-
-        float brilloObjetivo = 0f;
-
-        if (jugador != null && Normalizar(estadoActual) > 0.5f)
-        {
-            foreach (Renderer r in renderers)
+            foreach (Renderer r in c.renderers)
             {
                 if (r == null) continue;
 
-                float distancia = Vector3.Distance(jugador.transform.position, r.bounds.center);
-                if (distancia < distanciaBrillo)
-                {
-                    brilloObjetivo = 1f;
-                    break;
-                }
+                r.GetPropertyBlock(propiedades);
+                propiedades.SetColor(ColorId, color);
+                propiedades.SetColor(EmissionId, colorBrillo * emision * c.brillo);
+                r.SetPropertyBlock(propiedades);
             }
         }
+    }
 
-        brilloActual = Mathf.MoveTowards(brilloActual, brilloObjetivo,
-                                         velocidadBrillo * Time.deltaTime);
+    void Update()
+    {
+        // Suaviza el estado del mundo (la clase base lo hace en un Update privado)
+        if (!Mathf.Approximately(estadoActual, estadoObjetivo))
+        {
+            estadoActual = Mathf.MoveTowards(
+                estadoActual, estadoObjetivo, velocidadCambio * Time.deltaTime);
+        }
+
+        float t = Normalizar(estadoActual);
+
+        // Busca a la jugadora una sola vez
+        if (jugador == null)
+        {
+            GameObject j = GameObject.FindGameObjectWithTag("Player");
+            if (j != null) jugador = j.transform;
+        }
+
+        foreach (Coral c in lista)
+        {
+            // Cada coral brilla solo si la jugadora esta cerca de ESE coral
+            float objetivo = 0f;
+            if (jugador != null && t > 0.5f && DistanciaA(c) < distanciaBrillo)
+                objetivo = 1f;
+
+            c.brillo = Mathf.MoveTowards(c.brillo, objetivo, velocidadBrillo * Time.deltaTime);
+        }
 
         Aplicar(estadoActual);
+    }
+
+    // Distancia de la jugadora a la superficie del coral
+    float DistanciaA(Coral c)
+    {
+        bool primero = true;
+        Bounds b = new Bounds();
+
+        foreach (Renderer r in c.renderers)
+        {
+            if (r == null) continue;
+
+            if (primero) { b = r.bounds; primero = false; }
+            else b.Encapsulate(r.bounds);
+        }
+
+        if (primero) return float.MaxValue;
+        return Vector3.Distance(jugador.position, b.ClosestPoint(jugador.position));
     }
 }
