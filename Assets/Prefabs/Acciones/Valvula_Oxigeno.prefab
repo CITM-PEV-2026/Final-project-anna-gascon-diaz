@@ -13,6 +13,9 @@ GameObject:
   - component: {fileID: 6840485632628650523}
   - component: {fileID: 5388410214105387250}
   - component: {fileID: 2161552930053492958}
+  - component: {fileID: 3114813908415494048}
+  - component: {fileID: 3539199890563859165}
+  - component: {fileID: 2628831384651142145}
   m_Layer: 0
   m_Name: Valvula_Oxigeno
   m_TagString: Untagged
@@ -29,11 +32,11 @@ Transform:
   m_GameObject: {fileID: 3237175246719972970}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: 4.16, y: 0.5, z: 7.18}
-  m_LocalScale: {x: 1, y: 1, z: 1}
-  m_ConstrainProportionsScale: 0
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 0.6, y: 0.6, z: 0.6}
+  m_ConstrainProportionsScale: 1
   m_Children:
-  - {fileID: 8574139513377139344}
+  - {fileID: 6226259553154033517}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!33 &6383213921753062243
@@ -112,8 +115,8 @@ BoxCollider:
   m_ProvidesContacts: 0
   m_Enabled: 1
   serializedVersion: 3
-  m_Size: {x: 6.2105684, y: 9.857966, z: 4.7962723}
-  m_Center: {x: -0.9676771, y: 3.907926, z: 6.2154636}
+  m_Size: {x: 6.4418564, y: 5.4231524, z: 4.398793}
+  m_Center: {x: -0.85203314, y: 3.8546793, z: 6.016724}
 --- !u!114 &2161552930053492958
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -130,6 +133,7 @@ MonoBehaviour:
   nombreAccion: "Abrir v\xE1lvulas de oxigenaci\xF3n"
   valor: 0.2
   tiempoEspera: 5
+  requiereBolsaEnMano: 0
   alInteractuar:
     m_PersistentCalls:
       m_Calls:
@@ -147,74 +151,244 @@ MonoBehaviour:
         m_CallState: 2
   completaAccionAlarma: 1
   tipoAccionAlarma: 2
---- !u!1001 &238760701040297171
+--- !u!82 &3114813908415494048
+AudioSource:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3237175246719972970}
+  m_Enabled: 1
+  serializedVersion: 4
+  OutputAudioMixerGroup: {fileID: 0}
+  m_audioClip: {fileID: 0}
+  m_Resource: {fileID: 0}
+  m_PlayOnAwake: 1
+  m_Volume: 1
+  m_Pitch: 1
+  Loop: 0
+  Mute: 0
+  Spatialize: 0
+  SpatializePostEffects: 0
+  Priority: 128
+  DopplerLevel: 1
+  MinDistance: 1
+  MaxDistance: 500
+  Pan2D: 0
+  rolloffMode: 0
+  BypassEffects: 0
+  BypassListenerEffects: 0
+  BypassReverbZones: 0
+  rolloffCustomCurve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 1
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    - serializedVersion: 3
+      time: 1
+      value: 0
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
+  panLevelCustomCurve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 0
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
+  spreadCustomCurve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 0
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
+  reverbZoneMixCustomCurve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 1
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
+--- !u!114 &3539199890563859165
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3237175246719972970}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d5325e8b4de09ca43b7bb3ac379d663e, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::AnimacionInteractuable
+  tipo: 3
+  parteMovil: {fileID: 6226259553154033517}
+  ejePresionBoton: {x: 0, y: -1, z: 0}
+  distanciaHundimiento: 0.05
+  duracionBoton: 0.25
+  ejeGiroPalanca: {x: 1, y: 0, z: 0}
+  anguloPalanca: 60
+  duracionPalanca: 0.5
+  ejeGiroValvula: {x: 0, y: 0, z: 1}
+  anguloValvula: 360
+  duracionValvula: 2
+  sonidoInteraccion: {fileID: 8300000, guid: 1064e7afc6135924e873dd3cf2c9cc76, type: 3}
+  volumen: 1
+--- !u!65 &2628831384651142145
+BoxCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3237175246719972970}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 0
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Size: {x: 3.717333, y: 3.7915974, z: 1.284832}
+  m_Center: {x: -0.87869036, y: 3.9523177, z: 5.7988577}
+--- !u!1 &6072978967953759179
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 6226259553154033517}
+  m_Layer: 0
+  m_Name: Pivote_Valvula
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &6226259553154033517
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6072978967953759179}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: -0.899, y: 3.894, z: 5.375}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children:
+  - {fileID: 2027805990604433006}
+  m_Father: {fileID: 6056837731667831271}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1001 &1994689673227633029
 PrefabInstance:
   m_ObjectHideFlags: 0
   serializedVersion: 2
   m_Modification:
     serializedVersion: 3
-    m_TransformParent: {fileID: 6056837731667831271}
+    m_TransformParent: {fileID: 6226259553154033517}
     m_Modifications:
-    - target: {fileID: 833025567747304367, guid: 897d6e6a8f2e64b058449284ba2d8afb, type: 3}
-      propertyPath: 'm_Materials.Array.data[0]'
-      value: 
-      objectReference: {fileID: 2100000, guid: 5003ad050bb02414db952b29a0f5657a, type: 2}
-    - target: {fileID: 3873994624604850775, guid: 897d6e6a8f2e64b058449284ba2d8afb, type: 3}
-      propertyPath: m_Name
-      value: oxygen_valve
-      objectReference: {fileID: 0}
-    - target: {fileID: 5155647859695808587, guid: 897d6e6a8f2e64b058449284ba2d8afb, type: 3}
-      propertyPath: 'm_Materials.Array.data[0]'
-      value: 
-      objectReference: {fileID: 2100000, guid: a91a5db23d12f45fb9850fd6042eab97, type: 2}
-    - target: {fileID: 8479514908934319683, guid: 897d6e6a8f2e64b058449284ba2d8afb, type: 3}
+    - target: {fileID: -8679921383154817045, guid: ac4961e27e3554b2b9ad7bb751c460fc, type: 3}
       propertyPath: m_LocalPosition.x
-      value: 0
+      value: -0.361
       objectReference: {fileID: 0}
-    - target: {fileID: 8479514908934319683, guid: 897d6e6a8f2e64b058449284ba2d8afb, type: 3}
+    - target: {fileID: -8679921383154817045, guid: ac4961e27e3554b2b9ad7bb751c460fc, type: 3}
       propertyPath: m_LocalPosition.y
-      value: 0
+      value: 1.1160002
       objectReference: {fileID: 0}
-    - target: {fileID: 8479514908934319683, guid: 897d6e6a8f2e64b058449284ba2d8afb, type: 3}
+    - target: {fileID: -8679921383154817045, guid: ac4961e27e3554b2b9ad7bb751c460fc, type: 3}
       propertyPath: m_LocalPosition.z
-      value: 0
+      value: -5.185
       objectReference: {fileID: 0}
-    - target: {fileID: 8479514908934319683, guid: 897d6e6a8f2e64b058449284ba2d8afb, type: 3}
+    - target: {fileID: -8679921383154817045, guid: ac4961e27e3554b2b9ad7bb751c460fc, type: 3}
       propertyPath: m_LocalRotation.w
-      value: 1
+      value: 0.7071068
       objectReference: {fileID: 0}
-    - target: {fileID: 8479514908934319683, guid: 897d6e6a8f2e64b058449284ba2d8afb, type: 3}
+    - target: {fileID: -8679921383154817045, guid: ac4961e27e3554b2b9ad7bb751c460fc, type: 3}
       propertyPath: m_LocalRotation.x
-      value: -0
+      value: 0.7071068
       objectReference: {fileID: 0}
-    - target: {fileID: 8479514908934319683, guid: 897d6e6a8f2e64b058449284ba2d8afb, type: 3}
+    - target: {fileID: -8679921383154817045, guid: ac4961e27e3554b2b9ad7bb751c460fc, type: 3}
       propertyPath: m_LocalRotation.y
       value: -0
       objectReference: {fileID: 0}
-    - target: {fileID: 8479514908934319683, guid: 897d6e6a8f2e64b058449284ba2d8afb, type: 3}
+    - target: {fileID: -8679921383154817045, guid: ac4961e27e3554b2b9ad7bb751c460fc, type: 3}
       propertyPath: m_LocalRotation.z
       value: -0
       objectReference: {fileID: 0}
-    - target: {fileID: 8479514908934319683, guid: 897d6e6a8f2e64b058449284ba2d8afb, type: 3}
+    - target: {fileID: -8679921383154817045, guid: ac4961e27e3554b2b9ad7bb751c460fc, type: 3}
       propertyPath: m_LocalEulerAnglesHint.x
-      value: 0
+      value: 90
       objectReference: {fileID: 0}
-    - target: {fileID: 8479514908934319683, guid: 897d6e6a8f2e64b058449284ba2d8afb, type: 3}
+    - target: {fileID: -8679921383154817045, guid: ac4961e27e3554b2b9ad7bb751c460fc, type: 3}
       propertyPath: m_LocalEulerAnglesHint.y
       value: 0
       objectReference: {fileID: 0}
-    - target: {fileID: 8479514908934319683, guid: 897d6e6a8f2e64b058449284ba2d8afb, type: 3}
+    - target: {fileID: -8679921383154817045, guid: ac4961e27e3554b2b9ad7bb751c460fc, type: 3}
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
-    m_RemovedComponents:
-    - {fileID: 3660155023623882086, guid: 897d6e6a8f2e64b058449284ba2d8afb, type: 3}
+    - target: {fileID: -7635826562936255635, guid: ac4961e27e3554b2b9ad7bb751c460fc, type: 3}
+      propertyPath: 'm_Materials.Array.data[0]'
+      value: 
+      objectReference: {fileID: 2100000, guid: 9140fe1bee403384fa9f2c791e15df86, type: 2}
+    - target: {fileID: 919132149155446097, guid: ac4961e27e3554b2b9ad7bb751c460fc, type: 3}
+      propertyPath: m_Name
+      value: Valve 1
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
     m_AddedComponents: []
-  m_SourcePrefab: {fileID: 100100000, guid: 897d6e6a8f2e64b058449284ba2d8afb, type: 3}
---- !u!4 &8574139513377139344 stripped
+  m_SourcePrefab: {fileID: 100100000, guid: ac4961e27e3554b2b9ad7bb751c460fc, type: 3}
+--- !u!4 &2027805990604433006 stripped
 Transform:
-  m_CorrespondingSourceObject: {fileID: 8479514908934319683, guid: 897d6e6a8f2e64b058449284ba2d8afb, type: 3}
-  m_PrefabInstance: {fileID: 238760701040297171}
+  m_CorrespondingSourceObject: {fileID: -8679921383154817045, guid: ac4961e27e3554b2b9ad7bb751c460fc, type: 3}
+  m_PrefabInstance: {fileID: 1994689673227633029}
   m_PrefabAsset: {fileID: 0}
