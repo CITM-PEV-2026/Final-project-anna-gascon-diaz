@@ -11,6 +11,8 @@ GameObject:
   - component: {fileID: 6340814908544494899}
   - component: {fileID: 6948679821753998712}
   - component: {fileID: 6777628559440868740}
+  - component: {fileID: 6491763322854025415}
+  - component: {fileID: 4256933065886238831}
   m_Layer: 0
   m_Name: Accion_Biofiltros
   m_TagString: Untagged
@@ -88,6 +90,128 @@ MonoBehaviour:
         m_CallState: 2
   completaAccionAlarma: 1
   tipoAccionAlarma: 0
+--- !u!82 &6491763322854025415
+AudioSource:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7227942320377028377}
+  m_Enabled: 1
+  serializedVersion: 4
+  OutputAudioMixerGroup: {fileID: 0}
+  m_audioClip: {fileID: 0}
+  m_Resource: {fileID: 0}
+  m_PlayOnAwake: 0
+  m_Volume: 1
+  m_Pitch: 1
+  Loop: 0
+  Mute: 0
+  Spatialize: 0
+  SpatializePostEffects: 0
+  Priority: 128
+  DopplerLevel: 1
+  MinDistance: 1
+  MaxDistance: 500
+  Pan2D: 0
+  rolloffMode: 0
+  BypassEffects: 0
+  BypassListenerEffects: 0
+  BypassReverbZones: 0
+  rolloffCustomCurve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 1
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    - serializedVersion: 3
+      time: 1
+      value: 0
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
+  panLevelCustomCurve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 0
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
+  spreadCustomCurve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 0
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
+  reverbZoneMixCustomCurve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 1
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
+--- !u!114 &4256933065886238831
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7227942320377028377}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d5325e8b4de09ca43b7bb3ac379d663e, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::AnimacionInteractuable
+  tipo: 1
+  parteMovil: {fileID: 7537243700260469093}
+  ejePresionBoton: {x: 0, y: 0, z: -1}
+  distanciaHundimiento: 0.07
+  duracionBoton: 0.45
+  ejeGiroPalanca: {x: 1, y: 0, z: 0}
+  anguloPalanca: 60
+  duracionPalanca: 0.5
+  ejeGiroValvula: {x: 0, y: 0, z: 1}
+  anguloValvula: 360
+  duracionValvula: 0.8
+  sonidoInteraccion: {fileID: 8300000, guid: 63478453479938c44b6739058f9c6d00, type: 3}
+  volumen: 1
 --- !u!1001 &6232022871921059243
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -157,5 +281,10 @@ PrefabInstance:
 --- !u!4 &577519638979963064 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 6809254370127940883, guid: e7b0b8c3082564b84ac942dfcdf492df, type: 3}
+  m_PrefabInstance: {fileID: 6232022871921059243}
+  m_PrefabAsset: {fileID: 0}
+--- !u!4 &7537243700260469093 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 4532095664110542030, guid: e7b0b8c3082564b84ac942dfcdf492df, type: 3}
   m_PrefabInstance: {fileID: 6232022871921059243}
   m_PrefabAsset: {fileID: 0}

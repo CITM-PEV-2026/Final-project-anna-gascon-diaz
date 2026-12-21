@@ -82,6 +82,10 @@ public class Interactuable : MonoBehaviour
         }
 
         ultimoUso = Time.time;
+
+        AnimacionInteractuable anim = GetComponent<AnimacionInteractuable>();
+        if (anim != null) anim.Reproducir();
+
         alInteractuar.Invoke();                              // efecto local
         WorldStateManager.Instance.AddModifier(valor);       // efecto global
 
